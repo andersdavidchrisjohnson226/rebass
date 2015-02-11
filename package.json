@@ -1,60 +1,34 @@
 {
-  "private": true,
-  "workspaces": [
-    "packages/*",
-    "examples/*"
-  ],
-  "scripts": {
-    "prepare": "lerna run prepare",
-    "start": "yarn workspace docs start",
-    "build": "yarn workspace docs build",
-    "test": "jest",
-    "cover": "npx codecov"
-  },
+  "name": "rebass",
+  "version": "1.0.0",
+  "description": "React components for Basscss",
+  "author": "Brent Jackson",
+  "license": "MIT",
+  "dependencies": {},
   "devDependencies": {
-    "@babel/cli": "^7.5.5",
-    "@babel/core": "^7.5.5",
-    "@babel/preset-env": "^7.5.5",
-    "@babel/preset-react": "^7.0.0",
-    "@testing-library/react": "^10.0.4",
-    "jest": "^25.2.4",
-    "jest-emotion": "^10.0.14",
-    "jest-styled-components": "^6.3.3",
-    "lerna": "^3.16.4",
-    "react": "^16.8.6",
-    "react-dom": "^16.8.6",
-    "react-test-renderer": "^16.8.6"
+    "brfs": "^1.3.0",
+    "browserify": "^8.0.3",
+    "gulp": "^3.8.10",
+    "gulp-rename": "^1.2.0",
+    "gulp-uglify": "^1.0.1",
+    "gulp-webserver": "^0.8.7",
+    "jsx-loader": "^0.12.2",
+    "lodash": "^3.1.0",
+    "node-jsx": "^0.12.4",
+    "react": "^0.12.2",
+    "react-tools": "^0.12.2",
+    "reactify": "^1.0.0",
+    "through2": "^0.6.3",
+    "vinyl-source-stream": "^1.0.0",
+    "vinyl-transform": "^1.0.0"
   },
-  "resolutions": {
-    "@mdx-js/react": "^1.5.5"
-  },
-  "jest": {
-    "testMatch": [
-      "**/packages/**/test/*.js"
-    ],
-    "testPathIgnorePatterns": [
-      "/node_modules/"
-    ],
-    "coverageReporters": [
-      "lcov",
-      "text",
-      "html"
-    ],
-    "collectCoverageFrom": [
-      "packages/**/src/*.js",
-      "!packages/docs/**/*.js"
-    ],
-    "coverageThreshold": {
-      "global": {
-        "branches": 90,
-        "functions": 90,
-        "lines": 90,
-        "statements": 90
-      }
-    },
-    "setupFilesAfterEnv": [],
-    "snapshotSerializers": [
-      "jest-emotion"
-    ]
+  "scripts": {},
+  "keywords": [
+    "React",
+    "Boilerplate",
+    "Browserify"
+  ],
+  "browserify": {
+    "transform": [ "brfs" ]
   }
 }
