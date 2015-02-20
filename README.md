@@ -1,6 +1,6 @@
 # Rebass
 
-(WIP)
+React components for Basscss (WIP)
 
 ## Components
 
@@ -13,11 +13,6 @@
 - [x] Flag Object (right)
 - [ ] Panel (theme, title, footer)
 - [ ] Card (theme, footer)
-
-- [ ] Box
-- [ ] BoxHeader
-- [ ] BoxFooter
-- [ ] BoxBody ??
 
 - [ ] Nav (theme, size)
 - [ ] Menu (theme)
@@ -34,26 +29,10 @@
 - [ ] Popover?
 - [ ] RadioButton
 
-- [ ] RadioGroup
-- [ ] Range
-- [ ] VerticalRange
-- [ ] Knob (circular range)
-- [ ] DoubleRange
-- [ ] NumberStepper
-
 - [ ] Flex Object
 - [ ] Grid
-
 
 ### Utils
 
 - [ ] Theme
-
-
-### To Do
-
-- [ ] Try declarative, non-child selecting approach
-- [ ] Callbacks for all actions
-- [ ] Remove JSX
-- [ ] Generic footer (for panel, card, modal, etc)
 
