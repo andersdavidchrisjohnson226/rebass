@@ -1,4 +1,38 @@
-(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({"/Users/jackson/Repos/rebass/dist/badge.js":[function(require,module,exports){
+(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({"/Users/jackson/Repos/rebass/bass-classnames.js":[function(require,module,exports){
+
+module.exports = function(name) {
+
+  var primary,
+      secondary,
+      borderColor;
+
+  switch(name) {
+    case 'black':
+      primary = 'white bg-black';
+      secondary = 'black';
+      borderColor = 'black';
+      break;
+    case 'blue':
+      primary = 'white bg-blue';
+      secondary = 'blue';
+      borderColor = 'blue';
+      break;
+    default:
+      primary = 'bg-silver';
+      secondary = 'bg-white';
+      borderColor = 'darken-3';
+  }
+
+  return {
+    primary: primary,
+    secondary: secondary,
+    borderColor: borderColor,
+  };
+
+};
+
+
+},{}],"/Users/jackson/Repos/rebass/dist/badge.js":[function(require,module,exports){
 
 var React = require('react');
 var ThemeMixin = require('./theme-mixin');
@@ -27,7 +61,56 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"./theme-mixin":"/Users/jackson/Repos/rebass/dist/theme-mixin.js","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/dist/button.js":[function(require,module,exports){
+},{"./theme-mixin":"/Users/jackson/Repos/rebass/dist/theme-mixin.js","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/dist/banner.js":[function(require,module,exports){
+
+var React = require('react');
+
+var classnames = require('classnames');
+var bassClasses = require('../bass-classnames');
+
+module.exports = React.createClass({displayName: "exports",
+
+  getDefaultProps: function() {
+    return {
+      theme: 'black',
+      center: false,
+      right: false,
+      backgroundImage: false,
+      footer: false,
+      header: false,
+    };
+  },
+
+  render: function() {
+
+    var bass = bassClasses(this.props.theme);
+    var classes = {
+      outer: classnames(this.props.className,
+        { center: this.props.center },
+        { 'right-align': this.props.right },
+        bass.primary),
+      inner: classnames('px3 py4'),
+    };
+    var style = {
+      backgroundImage: this.props.backgroundImage,
+    };
+
+    return (
+      React.createElement("div", {className: classes.outer, style: style}, 
+        this.props.header, 
+        React.createElement("div", {className: classes.inner}, 
+          this.props.children
+        ), 
+        this.props.footer
+      )
+    )
+  }
+
+});
+
+
+
+},{"../bass-classnames":"/Users/jackson/Repos/rebass/bass-classnames.js","classnames":"/Users/jackson/Repos/rebass/node_modules/classnames/index.js","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/dist/button.js":[function(require,module,exports){
 
 var React = require('react');
 var classnames = require('classnames');
@@ -819,6 +902,8 @@ var Panel = Rebass.Panel
 
 //var Modal = Rebass.Modal;
 
+var Hero = require('./hero.jsx');
+
 var ModalSection = require('./modal-section.jsx');
 
 //  var FuzzyInputSection = require('./fuzzy-input-section.jsx');
@@ -835,166 +920,172 @@ module.exports = React.createClass({displayName: "exports",
       console.log(val);
     };
     return (
-      React.createElement("div", {style: style, className: "container px2"}, 
+      React.createElement("div", {style: style, className: ""}, 
 
-        React.createElement(Section, {heading: "Button"}, 
-          React.createElement(Button, null, "Button"), 
-          React.createElement(Button, {theme: "gray"}, "Button"), 
-          React.createElement(Button, {theme: "blue"}, "Button"), 
-          React.createElement(Button, {theme: "green"}, "Button"), 
-          React.createElement(Button, {theme: "red"}, "Button")
-        ), 
+        React.createElement(Hero, React.__spread({},  this.props)), 
 
-        React.createElement(Section, {heading: "Radio Button"}, 
-          React.createElement(RadioButton, {theme: "blue", outline: true, onClick: handleRadioButton}, "Radio Button"), 
-          React.createElement(RadioButton, {theme: "blue", outline: true, isActive: true}, "Radio Button")
-        ), 
+        React.createElement("div", {className: "px2"}, 
 
-        React.createElement(Section, {heading: "Group"}, 
-          React.createElement(Group, {theme: "orange", className: "mr1"}, 
+          React.createElement(Section, {heading: "Button"}, 
             React.createElement(Button, null, "Button"), 
-            React.createElement(Button, {theme: "orange"}, "Button"), 
-            React.createElement(Button, {theme: "orange"}, "Button")
+            React.createElement(Button, {theme: "gray"}, "Button"), 
+            React.createElement(Button, {theme: "blue"}, "Button"), 
+            React.createElement(Button, {theme: "green"}, "Button"), 
+            React.createElement(Button, {theme: "red"}, "Button")
           ), 
-          React.createElement(Group, {className: "mr1"}, 
-            React.createElement("input", {type: "text", className: "field-light", placeholder: "Search"}), 
-            React.createElement(Button, null, "Go")
+
+          React.createElement(Section, {heading: "Radio Button"}, 
+            React.createElement(RadioButton, {theme: "blue", outline: true, onClick: handleRadioButton}, "Radio Button"), 
+            React.createElement(RadioButton, {theme: "blue", outline: true, isActive: true}, "Radio Button")
           ), 
-          React.createElement(Group, {theme: "blue"}, 
-            React.createElement(Button, null, "Go"), 
-            React.createElement(Dropdown, {label: "Dropdown", right: true}, 
-              React.createElement(NavItem, {href: "#!"}, "Action"), 
+
+          React.createElement(Section, {heading: "Group"}, 
+            React.createElement(Group, {theme: "orange", className: "mr1"}, 
+              React.createElement(Button, null, "Button"), 
+              React.createElement(Button, {theme: "orange"}, "Button"), 
+              React.createElement(Button, {theme: "orange"}, "Button")
+            ), 
+            React.createElement(Group, {className: "mr1"}, 
+              React.createElement("input", {type: "text", className: "field-light", placeholder: "Search"}), 
+              React.createElement(Button, null, "Go")
+            ), 
+            React.createElement(Group, {theme: "blue"}, 
+              React.createElement(Button, null, "Go"), 
+              React.createElement(Dropdown, {label: "Dropdown", right: true}, 
+                React.createElement(NavItem, {href: "#!"}, "Action"), 
+                React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+                React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+                React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
+              )
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Dropdown"}, 
+            React.createElement(Dropdown, {label: "Dropdown"}, 
+              React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+              React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+              React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
+            ), 
+            React.createElement(Dropdown, {label: "Right", theme: "blue", right: true}, 
               React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
               React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
               React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
             )
-          )
-        ), 
+          ), 
 
-        React.createElement(Section, {heading: "Dropdown"}, 
-          React.createElement(Dropdown, {label: "Dropdown"}, 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
-          ), 
-          React.createElement(Dropdown, {label: "Right", theme: "blue", right: true}, 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
-          )
-        ), 
+          React.createElement(ModalSection, null), 
 
-        React.createElement(ModalSection, null), 
-
-        React.createElement(Section, {heading: "Nav Item"}, 
-          React.createElement("div", {className: "mb2 border-bottom"}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement("div", {className: "mb2 bg-black"}, 
-            React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Navbar"}, 
-          React.createElement(Navbar, null, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Default Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "blue"}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Blue Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "black", compact: true}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Compact Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "black", justified: true}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Justified Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "black"}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Groups"), 
-            React.createElement(Group, {theme: "white", outline: true}, 
-              React.createElement(Button, null, "Button"), 
-              React.createElement(Button, null, "Button")
+          React.createElement(Section, {heading: "Nav Item"}, 
+            React.createElement("div", {className: "mb2 border-bottom"}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
             ), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(Group, null, 
-              React.createElement("input", {type: "text", className: "field-dark", placeholder: "Search"}), 
-              React.createElement(Button, {theme: "blue"}, "Go")
+            React.createElement("div", {className: "mb2 bg-black"}, 
+              React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item")
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Navbar"}, 
+            React.createElement(Navbar, null, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Default Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
             ), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Badge"}, 
-          React.createElement(Badge, null, "Badge"), 
-          React.createElement(Badge, {theme: "red"}, "Badge"), 
-          React.createElement(Badge, {theme: "yellow"}, "Badge"), 
-          React.createElement(Badge, {theme: "green"}, "Badge"), 
-          React.createElement(Badge, {theme: "blue"}, "Badge"), 
-          React.createElement(Badge, {theme: "black"}, "Badge")
-        ), 
-
-        React.createElement(Section, {heading: "Message"}, 
-          React.createElement(Message, null, "Message"), 
-          React.createElement(Message, {theme: "red"}, "Message"), 
-          React.createElement(Message, {theme: "yellow"}, "Message"), 
-          React.createElement(Message, {theme: "green"}, "Message"), 
-          React.createElement(Message, {theme: "blue"}, "Message"), 
-          React.createElement(Message, {theme: "black"}, "Message")
-        ), 
-
-        React.createElement(Section, {heading: "Media Object"}, 
-          React.createElement(Media, null, 
-            React.createElement("img", {src: "//placehold.it/96"}), 
-            React.createElement("div", null, "Media Object")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Flag Object"}, 
-          React.createElement(Flag, null, 
-            React.createElement("img", {src: "//placehold.it/96"}), 
-            React.createElement("div", null, "Flag Object")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Panel"}, 
-          React.createElement(Panel, {header: "Panel Header"}, 
-            React.createElement("div", null, "Panel Body")
+            React.createElement(Navbar, {theme: "blue"}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Blue Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            ), 
+            React.createElement(Navbar, {theme: "black", compact: true}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Compact Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            ), 
+            React.createElement(Navbar, {theme: "black", justified: true}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Justified Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            ), 
+            React.createElement(Navbar, {theme: "black"}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Groups"), 
+              React.createElement(Group, {theme: "white", outline: true}, 
+                React.createElement(Button, null, "Button"), 
+                React.createElement(Button, null, "Button")
+              ), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(Group, null, 
+                React.createElement("input", {type: "text", className: "field-dark", placeholder: "Search"}), 
+                React.createElement(Button, {theme: "blue"}, "Go")
+              ), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            )
           ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "blue"}, 
-            React.createElement("div", null, "Panel Body")
-          ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "green"}, 
-            React.createElement("div", null, "Panel Body")
-          ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "yellow"}, 
-            React.createElement("div", null, "Panel Body")
-          ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "red"}, 
-            React.createElement("div", null, "Panel Body")
-          )
-        ), 
 
-        /* <FuzzyInputSection />
-        */
+          React.createElement(Section, {heading: "Badge"}, 
+            React.createElement(Badge, null, "Badge"), 
+            React.createElement(Badge, {theme: "red"}, "Badge"), 
+            React.createElement(Badge, {theme: "yellow"}, "Badge"), 
+            React.createElement(Badge, {theme: "green"}, "Badge"), 
+            React.createElement(Badge, {theme: "blue"}, "Badge"), 
+            React.createElement(Badge, {theme: "black"}, "Badge")
+          ), 
 
-        React.createElement(HslSlidersSection, null), 
+          React.createElement(Section, {heading: "Message"}, 
+            React.createElement(Message, null, "Message"), 
+            React.createElement(Message, {theme: "red"}, "Message"), 
+            React.createElement(Message, {theme: "yellow"}, "Message"), 
+            React.createElement(Message, {theme: "green"}, "Message"), 
+            React.createElement(Message, {theme: "blue"}, "Message"), 
+            React.createElement(Message, {theme: "black"}, "Message")
+          ), 
 
-        React.createElement(IconSection, null)
+          React.createElement(Section, {heading: "Media Object"}, 
+            React.createElement(Media, null, 
+              React.createElement("img", {src: "//placehold.it/96"}), 
+              React.createElement("div", null, "Media Object")
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Flag Object"}, 
+            React.createElement(Flag, null, 
+              React.createElement("img", {src: "//placehold.it/96"}), 
+              React.createElement("div", null, "Flag Object")
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Panel"}, 
+            React.createElement(Panel, {header: "Panel Header"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "blue"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "green"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "yellow"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "red"}, 
+              React.createElement("div", null, "Panel Body")
+            )
+          ), 
+
+          /* <FuzzyInputSection />
+          */
+
+          React.createElement(HslSlidersSection, null), 
+
+          React.createElement(IconSection, null)
+
+        )
 
       )
     )
@@ -1004,7 +1095,7 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"../..":"/Users/jackson/Repos/rebass/index.js","./hsl-sliders-section.jsx":"/Users/jackson/Repos/rebass/docs/components/hsl-sliders-section.jsx","./icon-section.jsx":"/Users/jackson/Repos/rebass/docs/components/icon-section.jsx","./modal-section.jsx":"/Users/jackson/Repos/rebass/docs/components/modal-section.jsx","./section.jsx":"/Users/jackson/Repos/rebass/docs/components/section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/Section.jsx":[function(require,module,exports){
+},{"../..":"/Users/jackson/Repos/rebass/index.js","./hero.jsx":"/Users/jackson/Repos/rebass/docs/components/hero.jsx","./hsl-sliders-section.jsx":"/Users/jackson/Repos/rebass/docs/components/hsl-sliders-section.jsx","./icon-section.jsx":"/Users/jackson/Repos/rebass/docs/components/icon-section.jsx","./modal-section.jsx":"/Users/jackson/Repos/rebass/docs/components/modal-section.jsx","./section.jsx":"/Users/jackson/Repos/rebass/docs/components/section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/Section.jsx":[function(require,module,exports){
 
 var React = require('react');
 var kebabCase = require('lodash.kebabcase');
@@ -1044,12 +1135,13 @@ module.exports = React.createClass({displayName: "exports",
 var React = require('react');
 var Rebass = require('../..');
 var Section = require('./section.jsx');
+var LayoutSidebar = require('./layout-sidebar.jsx');
 
 module.exports = React.createClass({displayName: "exports",
 
   render: function() {
     return (
-      React.createElement("div", {className: "container px2"}, 
+      React.createElement(LayoutSidebar, React.__spread({},  this.props), 
         React.createElement("h1", null, "Docs")
       )
     )
@@ -1059,7 +1151,7 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"../..":"/Users/jackson/Repos/rebass/index.js","./section.jsx":"/Users/jackson/Repos/rebass/docs/components/section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/footer.jsx":[function(require,module,exports){
+},{"../..":"/Users/jackson/Repos/rebass/index.js","./layout-sidebar.jsx":"/Users/jackson/Repos/rebass/docs/components/layout-sidebar.jsx","./section.jsx":"/Users/jackson/Repos/rebass/docs/components/section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/footer.jsx":[function(require,module,exports){
 
 var React = require('react');
 var Link = require('react-router').Link;
@@ -1069,7 +1161,7 @@ module.exports = React.createClass({displayName: "exports",
 
   render: function() {
     return (
-      React.createElement("footer", {className: "container px2"}, 
+      React.createElement("footer", {className: "px1"}, 
         React.createElement("div", {className: "flex flex-wrap flex-center py3 mxn1"}, 
           React.createElement("h3", {className: "h4 m0 px1"}, 
             React.createElement(Link, {to: this.props.baseUrl}, 
@@ -1079,7 +1171,7 @@ module.exports = React.createClass({displayName: "exports",
           React.createElement("div", {className: "h5 bold px1"}, "v", this.props.version), 
           React.createElement(Nav, React.__spread({},  this.props)), 
           React.createElement("div", {className: "flex-auto"}), 
-          React.createElement("p", {className: "h5 px1 m0"}, 
+          React.createElement("p", {className: "bold h5 px1 m0"}, 
             React.createElement("span", null, "Made by "), 
             React.createElement("a", {href: "//jxnblk.com"}, "Jxnblk")
           )
@@ -1096,27 +1188,13 @@ module.exports = React.createClass({displayName: "exports",
 
 
 var React = require('react');
-var Section = require('./section.jsx');
-
-var Rebass = require('../..');
-var Button = Rebass.Button;
-var RadioButton = Rebass.RadioButton;
-var Group = Rebass.Group;
-var NavItem = Rebass.NavItem;
-var Navbar = Rebass.Navbar;
-var NavSpacer = Rebass.NavSpacer;
-var Dropdown = Rebass.Dropdown;
-var Badge = Rebass.Badge;
-var Message = Rebass.Message;
-var Media = Rebass.Media;
-var Flag = Rebass.Flag
-var Panel = Rebass.Panel
+var LayoutSidebar = require('./layout-sidebar.jsx');
 
 module.exports = React.createClass({displayName: "exports",
 
   render: function() {
     return (
-      React.createElement("div", {className: "container px2"}, 
+      React.createElement(LayoutSidebar, React.__spread({},  this.props), 
         React.createElement("h1", null, "Getting Started")
       )
     )
@@ -1126,7 +1204,7 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"../..":"/Users/jackson/Repos/rebass/index.js","./section.jsx":"/Users/jackson/Repos/rebass/docs/components/section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/header.jsx":[function(require,module,exports){
+},{"./layout-sidebar.jsx":"/Users/jackson/Repos/rebass/docs/components/layout-sidebar.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/header.jsx":[function(require,module,exports){
 
 var React = require('react');
 var Link = require('react-router').Link;
@@ -1155,7 +1233,42 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"./nav.jsx":"/Users/jackson/Repos/rebass/docs/components/nav.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js","react-router":"/Users/jackson/Repos/rebass/node_modules/react-router/lib/index.js"}],"/Users/jackson/Repos/rebass/docs/components/home.jsx":[function(require,module,exports){
+},{"./nav.jsx":"/Users/jackson/Repos/rebass/docs/components/nav.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js","react-router":"/Users/jackson/Repos/rebass/node_modules/react-router/lib/index.js"}],"/Users/jackson/Repos/rebass/docs/components/hero.jsx":[function(require,module,exports){
+
+var React = require('react');
+var Rebass = require('../..');
+var Banner = Rebass.Banner;
+var Logo = require('./logo.jsx');
+var Nav = require('./nav.jsx');
+
+module.exports = React.createClass({displayName: "exports",
+
+  render: function() {
+    var footer = (
+      React.createElement("div", {className: "flex flex-wrap py2"}, 
+        React.createElement("div", {className: "flex-auto"}), 
+        React.createElement(Nav, React.__spread({},  this.props, {dark: true}))
+      )
+    );
+    return (
+      React.createElement(Banner, {theme: "black", 
+        footer: footer, 
+        className: "red"}, 
+        React.createElement("h1", {className: "h1 h1-responsive m0"}, 
+          React.createElement(Logo, {className: "h1 mb2 mt3"}), 
+          React.createElement("span", {className: "caps"}, this.props.title), 
+          React.createElement("span", {className: "h5 caps"}, " v", this.props.version)
+        ), 
+        React.createElement("p", {className: "h3 bold mb2"}, this.props.description)
+      )
+    )
+  }
+
+});
+
+
+
+},{"../..":"/Users/jackson/Repos/rebass/index.js","./logo.jsx":"/Users/jackson/Repos/rebass/docs/components/logo.jsx","./nav.jsx":"/Users/jackson/Repos/rebass/docs/components/nav.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/home.jsx":[function(require,module,exports){
 
 var React = require('react');
 var Section = require('./section.jsx');
@@ -1176,6 +1289,8 @@ var Panel = Rebass.Panel
 
 //var Modal = Rebass.Modal;
 
+var Hero = require('./hero.jsx');
+
 var ModalSection = require('./modal-section.jsx');
 
 //  var FuzzyInputSection = require('./fuzzy-input-section.jsx');
@@ -1192,166 +1307,172 @@ module.exports = React.createClass({displayName: "exports",
       console.log(val);
     };
     return (
-      React.createElement("div", {style: style, className: "container px2"}, 
+      React.createElement("div", {style: style, className: ""}, 
 
-        React.createElement(Section, {heading: "Button"}, 
-          React.createElement(Button, null, "Button"), 
-          React.createElement(Button, {theme: "gray"}, "Button"), 
-          React.createElement(Button, {theme: "blue"}, "Button"), 
-          React.createElement(Button, {theme: "green"}, "Button"), 
-          React.createElement(Button, {theme: "red"}, "Button")
-        ), 
+        React.createElement(Hero, React.__spread({},  this.props)), 
 
-        React.createElement(Section, {heading: "Radio Button"}, 
-          React.createElement(RadioButton, {theme: "blue", outline: true, onClick: handleRadioButton}, "Radio Button"), 
-          React.createElement(RadioButton, {theme: "blue", outline: true, isActive: true}, "Radio Button")
-        ), 
+        React.createElement("div", {className: "px2"}, 
 
-        React.createElement(Section, {heading: "Group"}, 
-          React.createElement(Group, {theme: "orange", className: "mr1"}, 
+          React.createElement(Section, {heading: "Button"}, 
             React.createElement(Button, null, "Button"), 
-            React.createElement(Button, {theme: "orange"}, "Button"), 
-            React.createElement(Button, {theme: "orange"}, "Button")
+            React.createElement(Button, {theme: "gray"}, "Button"), 
+            React.createElement(Button, {theme: "blue"}, "Button"), 
+            React.createElement(Button, {theme: "green"}, "Button"), 
+            React.createElement(Button, {theme: "red"}, "Button")
           ), 
-          React.createElement(Group, {className: "mr1"}, 
-            React.createElement("input", {type: "text", className: "field-light", placeholder: "Search"}), 
-            React.createElement(Button, null, "Go")
+
+          React.createElement(Section, {heading: "Radio Button"}, 
+            React.createElement(RadioButton, {theme: "blue", outline: true, onClick: handleRadioButton}, "Radio Button"), 
+            React.createElement(RadioButton, {theme: "blue", outline: true, isActive: true}, "Radio Button")
           ), 
-          React.createElement(Group, {theme: "blue"}, 
-            React.createElement(Button, null, "Go"), 
-            React.createElement(Dropdown, {label: "Dropdown", right: true}, 
-              React.createElement(NavItem, {href: "#!"}, "Action"), 
+
+          React.createElement(Section, {heading: "Group"}, 
+            React.createElement(Group, {theme: "orange", className: "mr1"}, 
+              React.createElement(Button, null, "Button"), 
+              React.createElement(Button, {theme: "orange"}, "Button"), 
+              React.createElement(Button, {theme: "orange"}, "Button")
+            ), 
+            React.createElement(Group, {className: "mr1"}, 
+              React.createElement("input", {type: "text", className: "field-light", placeholder: "Search"}), 
+              React.createElement(Button, null, "Go")
+            ), 
+            React.createElement(Group, {theme: "blue"}, 
+              React.createElement(Button, null, "Go"), 
+              React.createElement(Dropdown, {label: "Dropdown", right: true}, 
+                React.createElement(NavItem, {href: "#!"}, "Action"), 
+                React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+                React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+                React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
+              )
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Dropdown"}, 
+            React.createElement(Dropdown, {label: "Dropdown"}, 
+              React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+              React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
+              React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
+            ), 
+            React.createElement(Dropdown, {label: "Right", theme: "blue", right: true}, 
               React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
               React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
               React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
             )
-          )
-        ), 
+          ), 
 
-        React.createElement(Section, {heading: "Dropdown"}, 
-          React.createElement(Dropdown, {label: "Dropdown"}, 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
-          ), 
-          React.createElement(Dropdown, {label: "Right", theme: "blue", right: true}, 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action"), 
-            React.createElement("a", {href: "#!", className: "button block button-nav-light"}, "Action")
-          )
-        ), 
+          React.createElement(ModalSection, null), 
 
-        React.createElement(ModalSection, null), 
-
-        React.createElement(Section, {heading: "Nav Item"}, 
-          React.createElement("div", {className: "mb2 border-bottom"}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement("div", {className: "mb2 bg-black"}, 
-            React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Navbar"}, 
-          React.createElement(Navbar, null, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Default Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "blue"}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Blue Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "black", compact: true}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Compact Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "black", justified: true}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Justified Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          ), 
-          React.createElement(Navbar, {theme: "black"}, 
-            React.createElement(NavItem, {href: "#nav-item"}, "Navbar"), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Groups"), 
-            React.createElement(Group, {theme: "white", outline: true}, 
-              React.createElement(Button, null, "Button"), 
-              React.createElement(Button, null, "Button")
+          React.createElement(Section, {heading: "Nav Item"}, 
+            React.createElement("div", {className: "mb2 border-bottom"}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
             ), 
-            React.createElement(NavSpacer, null), 
-            React.createElement(Group, null, 
-              React.createElement("input", {type: "text", className: "field-dark", placeholder: "Search"}), 
-              React.createElement(Button, {theme: "blue"}, "Go")
+            React.createElement("div", {className: "mb2 bg-black"}, 
+              React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item", inverse: true}, "Nav Item")
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Navbar"}, 
+            React.createElement(Navbar, null, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Default Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
             ), 
-            React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Badge"}, 
-          React.createElement(Badge, null, "Badge"), 
-          React.createElement(Badge, {theme: "red"}, "Badge"), 
-          React.createElement(Badge, {theme: "yellow"}, "Badge"), 
-          React.createElement(Badge, {theme: "green"}, "Badge"), 
-          React.createElement(Badge, {theme: "blue"}, "Badge"), 
-          React.createElement(Badge, {theme: "black"}, "Badge")
-        ), 
-
-        React.createElement(Section, {heading: "Message"}, 
-          React.createElement(Message, null, "Message"), 
-          React.createElement(Message, {theme: "red"}, "Message"), 
-          React.createElement(Message, {theme: "yellow"}, "Message"), 
-          React.createElement(Message, {theme: "green"}, "Message"), 
-          React.createElement(Message, {theme: "blue"}, "Message"), 
-          React.createElement(Message, {theme: "black"}, "Message")
-        ), 
-
-        React.createElement(Section, {heading: "Media Object"}, 
-          React.createElement(Media, null, 
-            React.createElement("img", {src: "//placehold.it/96"}), 
-            React.createElement("div", null, "Media Object")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Flag Object"}, 
-          React.createElement(Flag, null, 
-            React.createElement("img", {src: "//placehold.it/96"}), 
-            React.createElement("div", null, "Flag Object")
-          )
-        ), 
-
-        React.createElement(Section, {heading: "Panel"}, 
-          React.createElement(Panel, {header: "Panel Header"}, 
-            React.createElement("div", null, "Panel Body")
+            React.createElement(Navbar, {theme: "blue"}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Blue Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            ), 
+            React.createElement(Navbar, {theme: "black", compact: true}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Compact Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            ), 
+            React.createElement(Navbar, {theme: "black", justified: true}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Justified Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            ), 
+            React.createElement(Navbar, {theme: "black"}, 
+              React.createElement(NavItem, {href: "#nav-item"}, "Navbar"), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Groups"), 
+              React.createElement(Group, {theme: "white", outline: true}, 
+                React.createElement(Button, null, "Button"), 
+                React.createElement(Button, null, "Button")
+              ), 
+              React.createElement(NavSpacer, null), 
+              React.createElement(Group, null, 
+                React.createElement("input", {type: "text", className: "field-dark", placeholder: "Search"}), 
+                React.createElement(Button, {theme: "blue"}, "Go")
+              ), 
+              React.createElement(NavItem, {href: "#nav-item"}, "Nav Item")
+            )
           ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "blue"}, 
-            React.createElement("div", null, "Panel Body")
-          ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "green"}, 
-            React.createElement("div", null, "Panel Body")
-          ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "yellow"}, 
-            React.createElement("div", null, "Panel Body")
-          ), 
-          React.createElement(Panel, {header: "Panel Header", theme: "red"}, 
-            React.createElement("div", null, "Panel Body")
-          )
-        ), 
 
-        /* <FuzzyInputSection />
-        */
+          React.createElement(Section, {heading: "Badge"}, 
+            React.createElement(Badge, null, "Badge"), 
+            React.createElement(Badge, {theme: "red"}, "Badge"), 
+            React.createElement(Badge, {theme: "yellow"}, "Badge"), 
+            React.createElement(Badge, {theme: "green"}, "Badge"), 
+            React.createElement(Badge, {theme: "blue"}, "Badge"), 
+            React.createElement(Badge, {theme: "black"}, "Badge")
+          ), 
 
-        React.createElement(HslSlidersSection, null), 
+          React.createElement(Section, {heading: "Message"}, 
+            React.createElement(Message, null, "Message"), 
+            React.createElement(Message, {theme: "red"}, "Message"), 
+            React.createElement(Message, {theme: "yellow"}, "Message"), 
+            React.createElement(Message, {theme: "green"}, "Message"), 
+            React.createElement(Message, {theme: "blue"}, "Message"), 
+            React.createElement(Message, {theme: "black"}, "Message")
+          ), 
 
-        React.createElement(IconSection, null)
+          React.createElement(Section, {heading: "Media Object"}, 
+            React.createElement(Media, null, 
+              React.createElement("img", {src: "//placehold.it/96"}), 
+              React.createElement("div", null, "Media Object")
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Flag Object"}, 
+            React.createElement(Flag, null, 
+              React.createElement("img", {src: "//placehold.it/96"}), 
+              React.createElement("div", null, "Flag Object")
+            )
+          ), 
+
+          React.createElement(Section, {heading: "Panel"}, 
+            React.createElement(Panel, {header: "Panel Header"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "blue"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "green"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "yellow"}, 
+              React.createElement("div", null, "Panel Body")
+            ), 
+            React.createElement(Panel, {header: "Panel Header", theme: "red"}, 
+              React.createElement("div", null, "Panel Body")
+            )
+          ), 
+
+          /* <FuzzyInputSection />
+          */
+
+          React.createElement(HslSlidersSection, null), 
+
+          React.createElement(IconSection, null)
+
+        )
 
       )
     )
@@ -1361,7 +1482,7 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"../..":"/Users/jackson/Repos/rebass/index.js","./hsl-sliders-section.jsx":"/Users/jackson/Repos/rebass/docs/components/hsl-sliders-section.jsx","./icon-section.jsx":"/Users/jackson/Repos/rebass/docs/components/icon-section.jsx","./modal-section.jsx":"/Users/jackson/Repos/rebass/docs/components/modal-section.jsx","./section.jsx":"/Users/jackson/Repos/rebass/docs/components/section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/hsl-sliders-section.jsx":[function(require,module,exports){
+},{"../..":"/Users/jackson/Repos/rebass/index.js","./hero.jsx":"/Users/jackson/Repos/rebass/docs/components/hero.jsx","./hsl-sliders-section.jsx":"/Users/jackson/Repos/rebass/docs/components/hsl-sliders-section.jsx","./icon-section.jsx":"/Users/jackson/Repos/rebass/docs/components/icon-section.jsx","./modal-section.jsx":"/Users/jackson/Repos/rebass/docs/components/modal-section.jsx","./section.jsx":"/Users/jackson/Repos/rebass/docs/components/section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/hsl-sliders-section.jsx":[function(require,module,exports){
 
 var React = require('react');
 var Color = require('color');
@@ -1484,7 +1605,110 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"./Section.jsx":"/Users/jackson/Repos/rebass/docs/components/Section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js","react-geomicons":"/Users/jackson/Repos/rebass/node_modules/react-geomicons/index.js"}],"/Users/jackson/Repos/rebass/docs/components/modal-section.jsx":[function(require,module,exports){
+},{"./Section.jsx":"/Users/jackson/Repos/rebass/docs/components/Section.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js","react-geomicons":"/Users/jackson/Repos/rebass/node_modules/react-geomicons/index.js"}],"/Users/jackson/Repos/rebass/docs/components/layout-sidebar.jsx":[function(require,module,exports){
+
+var React = require('react');
+
+var Header = require('./header.jsx');
+var Footer = require('./footer.jsx');
+var Sidebar = require('./sidebar.jsx');
+var Logo = require('./logo.jsx');
+
+module.exports = React.createClass({displayName: "exports",
+
+  getInitialState: function() {
+    return {
+      sidebarIsOpen: false,
+    }
+  },
+
+  toggleSidebar: function() {
+    open = !this.state.sidebarIsOpen;
+    this.setState({ sidebarIsOpen: open });
+  },
+
+  render: function() {
+
+    var styles = {
+      sidebar: {
+        marginLeft: this.state.sidebarIsOpen ? 0 : false,
+      },
+      sidebarToggle: {
+        //display: this.state.sidebarIsOpen ? 'none' : false,
+      },
+      content: {
+        minHeight: '100vh',
+        //maxWidth: '48rem',
+      },
+      contentBody: {
+        maxWidth: '48rem',
+      }
+    };
+
+    return (
+      React.createElement("div", {className: "LayoutSidebar flex"}, 
+        React.createElement("div", {className: "LayoutSidebar-sidebar flex-none white bg-black", style: styles.sidebar}, 
+          React.createElement(Sidebar, React.__spread({},  this.props, {toggleSidebar: this.toggleSidebar}))
+        ), 
+        React.createElement("div", {className: "LayoutSidebar-content flex-auto flex flex-column", style: styles.content}, 
+          React.createElement("div", {className: "flex-auto"}, 
+            React.createElement("div", {className: "flex flex-center sm-hide aqua bg-black", style: styles.sidebarToggle}, 
+              React.createElement("button", {onClick: this.toggleSidebar, 
+                className: "flex flex-center button py2 button-transparent"}, 
+                React.createElement(Logo, {className: "mr2"}), 
+                React.createElement("div", null, "Menu")
+              )
+            ), 
+            React.createElement("div", {className: "px2 mx-auto", style: styles.contentBody}, 
+              this.props.children
+            )
+          ), 
+          React.createElement("div", {className: "px1"}, 
+            React.createElement(Footer, React.__spread({},  this.props))
+          )
+        )
+      )
+    )
+  }
+
+});
+
+
+
+},{"./footer.jsx":"/Users/jackson/Repos/rebass/docs/components/footer.jsx","./header.jsx":"/Users/jackson/Repos/rebass/docs/components/header.jsx","./logo.jsx":"/Users/jackson/Repos/rebass/docs/components/logo.jsx","./sidebar.jsx":"/Users/jackson/Repos/rebass/docs/components/sidebar.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/logo.jsx":[function(require,module,exports){
+
+var React = require('react');
+
+module.exports = React.createClass({displayName: "exports",
+
+  getDefaultProps: function() {
+    return {
+      className: ''
+    }
+  },
+
+  render: function() {
+    var style = {
+      display: 'block',
+      width: '2.5em',
+      height: '1em'
+    };
+    return (
+      React.createElement("svg", {xmlns: "http://www.w3.org/2000/svg", 
+        viewBox: "0 0 40 16", 
+        fill: "currentcolor", 
+        style: style, 
+        className: this.props.className}, 
+        React.createElement("path", {d: "M20 0 L24 8 L40 6 L20 16 L16 8 L0 10 z"})
+      )
+    )
+  }
+
+});
+
+
+
+},{"react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/modal-section.jsx":[function(require,module,exports){
 
 var React = require('react');
 var Section = require('./Section.jsx');
@@ -1561,26 +1785,31 @@ var NavItem = require('../..').NavItem;
 
 module.exports = React.createClass({displayName: "exports",
 
+  getDefaultProps: function() {
+    return {
+      dark: false,
+    }
+  },
+
   renderLink: function(route, i) {
     if (route.path == '') { return false; }
     return (
       React.createElement(Link, {
         key: 'link-' + i, 
         to: route.name, 
-        className: "button button-narrow button-transparent blue", 
-        activeStyle: {color:'black'}}, 
+        className: "button button-transparent", 
+        activeClassName: "is-active"}, 
         route.name
       )
     )
   },
 
   render: function() {
-    var className = classnames(this.props.className, 'mxn1');
+    var className = classnames(this.props.className, '');
     return (
       React.createElement("div", React.__spread({},  this.props, {className: className}), 
         this.props.routes.map(this.renderLink), 
-        React.createElement(NavItem, {href: this.props.homepage, 
-          theme: "blue", compact: true}, 
+        React.createElement("a", {href: this.props.homepage, className: "button button-transparent"}, 
           "Github"
         )
       )
@@ -1631,9 +1860,9 @@ module.exports = React.createClass({displayName: "exports",
       React.createElement(Html, React.__spread({},  this.props, 
         {stylesheets: stylesheets, 
         scripts: scripts}), 
-        React.createElement(Header, React.__spread({},  this.props)), 
-        React.createElement(RouteHandler, React.__spread({},  this.props)), 
-        React.createElement(Footer, React.__spread({},  this.props))
+        /* <Header {...this.props} /> */
+        React.createElement(RouteHandler, React.__spread({},  this.props))
+        /* <Footer {...this.props} /> */
       )
     )
   }
@@ -1675,7 +1904,70 @@ module.exports = React.createClass({displayName: "exports",
 
 
 
-},{"lodash.kebabcase":"/Users/jackson/Repos/rebass/node_modules/lodash.kebabcase/index.js","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/data.js":[function(require,module,exports){
+},{"lodash.kebabcase":"/Users/jackson/Repos/rebass/node_modules/lodash.kebabcase/index.js","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js"}],"/Users/jackson/Repos/rebass/docs/components/sidebar.jsx":[function(require,module,exports){
+
+var React = require('react');
+var Link = require('react-router').Link;
+//var Nav = require('./nav.jsx');
+var Logo = require('./logo.jsx')
+
+var Rebass = require('../..');
+var NavItem = Rebass.NavItem;
+
+module.exports = React.createClass({displayName: "exports",
+
+  renderNavItem: function(route) {
+    if (route.path == '/') { return false; }
+    return (
+      React.createElement(Link, {to: route.name, 
+        className: "button block button-transparent red", 
+        activeClassName: "is-active"}, 
+        route.name
+      )
+    )
+  },
+
+  render: function() {
+    return (
+      React.createElement("div", {className: "red"}, 
+        React.createElement("div", {className: "flex flex-center"}, 
+          React.createElement(Logo, {className: "p2"}), 
+          React.createElement("div", {className: "flex-auto"}), 
+          React.createElement("div", {className: "sm-hide"}, 
+            React.createElement("button", {
+              onClick: this.props.toggleSidebar, 
+              className: "h3 button py2 button-transparent muted"}, 
+              "×"
+            )
+          )
+        ), 
+        React.createElement("div", {className: "px2"}, 
+          React.createElement("h1", {className: "h2 caps"}, 
+            React.createElement(Link, {to: "root", className: "red"}, this.props.title)
+          ), 
+          React.createElement("hr", {className: "border-red"}), 
+          React.createElement("div", {className: "mxn2 mb4"}, 
+            this.props.routes.map(this.renderNavItem)
+          ), 
+          React.createElement("div", {className: "mxn2 mt4 mb2"}, 
+            React.createElement("a", {href: this.props.homepage, 
+              className: "button block mb1 button-transparent muted"}, 
+              "Github"
+            ), 
+            React.createElement("p", {className: "h5 bold px2 muted"}, 
+              "Made by ", React.createElement("a", {href: "//jxnblk.com"}, "Jxnblk")
+            )
+          )
+        )
+      )
+    )
+  }
+
+});
+
+
+
+},{"../..":"/Users/jackson/Repos/rebass/index.js","./logo.jsx":"/Users/jackson/Repos/rebass/docs/components/logo.jsx","react":"/Users/jackson/Repos/rebass/node_modules/react/react.js","react-router":"/Users/jackson/Repos/rebass/node_modules/react-router/lib/index.js"}],"/Users/jackson/Repos/rebass/docs/data.js":[function(require,module,exports){
 (function (process){
 
 var _ = require('lodash');
@@ -1696,6 +1988,7 @@ var Docs = require('./components/docs.jsx');
 data.stylesheets = [
   'http://d2v52k3cl9vedd.cloudfront.net/bassdock/1.0.3/bassdock.min.css',
   'docs/css/rebass.css',
+  'docs/css/docs.css',
 ];
 data.scripts = [
   'docs/js/app.js'
@@ -1710,7 +2003,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 data.routes = [
-  { path: '', handler: Home },
+  { path: '', name: 'Home', handler: Home },
   { path: 'getting-started', name: 'Getting Started', handler: GettingStarted },
   { path: 'docs', name: 'Docs', handler: Docs },
 ];
@@ -1735,6 +2028,7 @@ var NotFound = require('./components/404.jsx');
 module.exports = function(props) { 
   function renderRedirect(route, i) {
     if (route.path == '') { return false }
+    console.log('renderRedirect', route.name, route.path);
     return (
       React.createElement(Redirect, React.__spread({},  props, 
         {key: 'redirect-' + i, 
@@ -1743,8 +2037,8 @@ module.exports = function(props) {
       )
   }
   function renderRoute(route, i) {
-    console.log(route.name, route.path);
     if (route.path == '') { return false }
+    console.log('renderRoute', route.name, route.path);
     return (
       React.createElement(Route, React.__spread({},  props, 
         {key: 'route-' + i, 
@@ -1753,6 +2047,7 @@ module.exports = function(props) {
         handler: route.handler}))
     )
   }
+  console.log('routes.jsx', props.baseUrl);
   return (
     React.createElement(Route, {name: "root", path: props.baseUrl, handler: Root}, 
       props.routes.map(renderRoute), 
@@ -1780,13 +2075,15 @@ module.exports = {
   Media: require('./dist/media'),
   Message: require('./dist/message'),
   Panel: require('./dist/panel'),
+  Banner: require('./dist/banner'),
+
   //FuzzyInput: require('./dist/fuzzy-input'),
   HslSliders: require('react-hsl-sliders'),
   Icon: require('react-geomicons'),
 };
 
 
-},{"./dist/badge":"/Users/jackson/Repos/rebass/dist/badge.js","./dist/button":"/Users/jackson/Repos/rebass/dist/button.js","./dist/dropdown":"/Users/jackson/Repos/rebass/dist/dropdown.js","./dist/flag":"/Users/jackson/Repos/rebass/dist/flag.js","./dist/group":"/Users/jackson/Repos/rebass/dist/group.js","./dist/media":"/Users/jackson/Repos/rebass/dist/media.js","./dist/message":"/Users/jackson/Repos/rebass/dist/message.js","./dist/modal":"/Users/jackson/Repos/rebass/dist/modal.js","./dist/nav-item":"/Users/jackson/Repos/rebass/dist/nav-item.js","./dist/nav-spacer":"/Users/jackson/Repos/rebass/dist/nav-spacer.js","./dist/navbar":"/Users/jackson/Repos/rebass/dist/navbar.js","./dist/panel":"/Users/jackson/Repos/rebass/dist/panel.js","./dist/radio-button":"/Users/jackson/Repos/rebass/dist/radio-button.js","react-geomicons":"/Users/jackson/Repos/rebass/node_modules/react-geomicons/index.js","react-hsl-sliders":"/Users/jackson/Repos/rebass/node_modules/react-hsl-sliders/hsl-sliders.js"}],"/Users/jackson/Repos/rebass/node_modules/classnames/index.js":[function(require,module,exports){
+},{"./dist/badge":"/Users/jackson/Repos/rebass/dist/badge.js","./dist/banner":"/Users/jackson/Repos/rebass/dist/banner.js","./dist/button":"/Users/jackson/Repos/rebass/dist/button.js","./dist/dropdown":"/Users/jackson/Repos/rebass/dist/dropdown.js","./dist/flag":"/Users/jackson/Repos/rebass/dist/flag.js","./dist/group":"/Users/jackson/Repos/rebass/dist/group.js","./dist/media":"/Users/jackson/Repos/rebass/dist/media.js","./dist/message":"/Users/jackson/Repos/rebass/dist/message.js","./dist/modal":"/Users/jackson/Repos/rebass/dist/modal.js","./dist/nav-item":"/Users/jackson/Repos/rebass/dist/nav-item.js","./dist/nav-spacer":"/Users/jackson/Repos/rebass/dist/nav-spacer.js","./dist/navbar":"/Users/jackson/Repos/rebass/dist/navbar.js","./dist/panel":"/Users/jackson/Repos/rebass/dist/panel.js","./dist/radio-button":"/Users/jackson/Repos/rebass/dist/radio-button.js","react-geomicons":"/Users/jackson/Repos/rebass/node_modules/react-geomicons/index.js","react-hsl-sliders":"/Users/jackson/Repos/rebass/node_modules/react-hsl-sliders/hsl-sliders.js"}],"/Users/jackson/Repos/rebass/node_modules/classnames/index.js":[function(require,module,exports){
 function classNames() {
 	var args = arguments;
 	var classes = [];
@@ -38135,11 +38432,13 @@ module.exports={
   "dependencies": {
     "classnames": "^1.1.4",
     "fuzzy": "^0.1.0",
+    "radium": "^0.10.0",
     "react-geomicons": "^1.0.1",
     "react-hsl-sliders": "^1.0.4"
   },
   "devDependencies": {
-    "basswork": "^1.2.0",
+    "basscss-defaults": "^1.0.0",
+    "basswork": "^1.2.1",
     "browserify": "^8.0.3",
     "color": "^0.7.3",
     "countries-in-the-world": "^1.0.4",
@@ -38178,9 +38477,11 @@ module.exports={
     "watch:html": "watch 'npm run build:html' ./docs/components -w 1",
     "jsx": "jsx -x jsx src dist",
     "watch:jsx": "jsx -x jsx -w src dist",
+    "docs:css": "basswork docs/index.css docs/css/docs.css",
+    "watch:docs:css": "watch 'npm run docs:css' ./docs -w 1",
     "serve": "http-server -p 8000 -s",
     "deploy": "export NODE_ENV=production && npm run jsx && npm run build:html && npm run build:js",
-    "start": "export NODE_ENV=development && parallelshell 'npm run watch:jsx' 'npm run watchify' 'npm run watch:uglify' 'npm run watch:html' 'npm run serve'"
+    "start": "export NODE_ENV=development && parallelshell 'npm run watch:jsx' 'npm run watchify' 'npm run watch:uglify' 'npm run watch:html' 'npm run watch:docs:css' 'npm run serve'"
   },
   "browserify": {
     "transform": [

@@ -6,28 +6,33 @@ var NavItem = require('../..').NavItem;
 
 module.exports = React.createClass({
 
+  getDefaultProps: function() {
+    return {
+      dark: false,
+    }
+  },
+
   renderLink: function(route, i) {
     if (route.path == '') { return false; }
     return (
       <Link
         key={'link-' + i}
         to={route.name}
-        className="button button-narrow button-transparent blue"
-        activeStyle={{color:'black'}}>
+        className="button button-transparent"
+        activeClassName="is-active">
         {route.name}
       </Link>
     )
   },
 
   render: function() {
-    var className = classnames(this.props.className, 'mxn1');
+    var className = classnames(this.props.className, '');
     return (
       <div {...this.props} className={className}>
         {this.props.routes.map(this.renderLink)}
-        <NavItem href={this.props.homepage}
-          theme="blue" compact={true}>
+        <a href={this.props.homepage} className="button button-transparent">
           Github
-        </NavItem>
+        </a>
       </div>
     )
   }
