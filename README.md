@@ -1,82 +1,39 @@
 # Rebass
 
-React UI components for use with Basscss (WIP)
+React UI components for Basscss (WIP)
 
 http://jxnbk.com/rebass
 
 ## Getting Started
 
+### Install
+
 ```bash
 npm install --save rebass
 ```
 
-## Components
+### Require
 
-### UI Components
-- [x] NavItem
-- [x] Badge
-- [x] Message
-- [x] Dropdown - use summary/details elements
-- [x] Group
-- [x] Modal - Use dialog element
-- [x] Navbar
-- [x] NavSpacer
-- [x] NavItem
-- [x] Icon
-- [ ] Menu
-- [ ] Pagination
-- [ ] Breadcrumbs
-- [ ] Progress
-- [ ] Navbar Collapse
-- [ ] Collapse Trigger
-- [ ] Tabs (disclosure mechanism)
-- [ ] Modal Trigger
-- [ ] Tooltip
-- [ ] Popover?
+```javascript
+var Rebass = require('rebass');
+var Button = Rebass.Button;
+var Badge = Rebass.Badge;
+```
 
-### Form Components
-- [x] Button
-- [x] RadioButton
-- [x] HslSliders
-- [x] FuzzyInput
-  - [ ] Test other react components or https://github.com/LeaVerou/awesomplete
-- [ ] Range
-- [ ] RadioGroup - Group with state
-- [ ] VerticalRange
-- [ ] Knob (circular range)
-- [ ] DoubleRange
-- [ ] NumberStepper
-- [ ] FuzzyInputFetch
-- [ ] Textcomplete
-- [ ] Tokenizer
+### Use
 
-### Content Layout
-- [x] Panel
-- [x] Media Object
-- [x] Flag Object
-- [ ] Card
-- [ ] Banner
-- [ ] PageHeader
-- [ ] Flex Object
-- [ ] Grid
+```jsx
+<App>
+  <Button>Button</Button>
+  <Badge>Badge</Badge>
+</App>
+```
 
-### Page Layouts
-- [x] Html
-  - [ ] Allow for stylesheet and scripts arrays
-  - [ ] Allow for custom head content
-- [ ] Collapsing fixed sidebar to off-canvas
-- [ ] Holy Grail
+## Documentation
 
+http://jxnblk.com/rebass/docs/components
 
 ---
 
-### To Do
-
-- [x] Theme
-  - [ ] create generic basscss-theme module instead of mixins
-
-- [ ] Highlightjs code example blocks
-- [ ] Try declarative, non-child selecting approach
-- [ ] Callbacks for all actions
-- [x] Icon section
+MIT License
 
