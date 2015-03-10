@@ -6,9 +6,10 @@ var NavItem = React.createClass({displayName: "NavItem",
 
   getDefaultProps: function() {
     return {
+      label: false,
       inverse: false,
       flush: true,
-      compact: false,
+      big: false,
       justified: false,
       block: false,
     }
@@ -17,16 +18,16 @@ var NavItem = React.createClass({displayName: "NavItem",
   render: function() {
     var linkClass = 
       classnames(
-        'center', 'button', 'button-transparent',
+        'button', 'button-transparent',
         { block: this.props.block },
         { white: this.props.inverse },
-        { 'button-narrow': this.props.compact },
-        { py2: !this.props.compact },
-        { 'flex-auto': this.props.justified },
+        { py2: this.props.big },
+        { 'center flex-auto': this.props.justified },
         { mr1: !this.props.flush });
+    var label = this.props.label || this.props.children || false;
     return (
       React.createElement("a", React.__spread({},  this.props, {className: linkClass}), 
-        this.props.children
+        label
       )
     )
   }
