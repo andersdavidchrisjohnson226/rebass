@@ -36,6 +36,7 @@ var SectionHeader = (function (_React$Component) {
       return _react2['default'].createElement(
         'header',
         _extends({}, this.props, {
+          id: id,
           className: 'flex flex-baseline flex-wrap py2 mb2 border-bottom' }),
         _react2['default'].createElement(
           'h2',
