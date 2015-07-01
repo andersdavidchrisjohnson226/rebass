@@ -33,7 +33,7 @@ var Menu = (function (_React$Component) {
 
       return _react2['default'].createElement(
         'div',
-        { className: 'bg-white border rounder' },
+        { className: 'bg-white border rounded' },
         this.props.children
       );
     }
