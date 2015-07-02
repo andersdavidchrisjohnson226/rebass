@@ -42,13 +42,13 @@ var _Footer = require('./Footer');
 
 var _Footer2 = _interopRequireDefault(_Footer);
 
+var _FlexRow = require('./FlexRow');
+
+var _FlexRow2 = _interopRequireDefault(_FlexRow);
+
 var _Flex = require('./Flex');
 
 var _Flex2 = _interopRequireDefault(_Flex);
-
-var _FlexItem = require('./FlexItem');
-
-var _FlexItem2 = _interopRequireDefault(_FlexItem);
 
 var _Media = require('./Media');
 
@@ -160,8 +160,8 @@ exports['default'] = {
   Section: _Section2['default'],
   SectionHeader: _SectionHeader2['default'],
   Footer: _Footer2['default'],
+  FlexRow: _FlexRow2['default'],
   Flex: _Flex2['default'],
-  FlexItem: _FlexItem2['default'],
   Media: _Media2['default'],
   Link: _Link2['default'],
   LinkBtn: _LinkBtn2['default'],
