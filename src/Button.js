@@ -21,7 +21,7 @@ const Button = ({
 
   const config = { ...theme, ...rebass }
   const buttonStyle = rebass ? rebass.Button : {}
-  const { bold, scale, colors, borderRadius } = config
+  const { fontSizes, bold, scale, colors, borderRadius } = config
 
   const Component = href ? 'a' : 'button'
 
@@ -34,16 +34,16 @@ const Button = ({
 
   const sx = {
     fontFamily: 'inherit',
-    fontSize: 'inherit',
+    fontSize: fontSizes[5],
     fontWeight: bold,
     display: 'inline-block',
     margin: 0,
-    padding: big ? scale[2] : scale[1],
+    padding: big ? scale[2] : `${scale[1]}px ${scale[2]}px`,
     cursor: 'pointer',
     border: 0,
     borderRadius: rounded ? (radii[rounded] || borderRadius) : 0,
-    color: colors.white,
-    backgroundColor: colors.blue,
+    color: color || colors.white,
+    backgroundColor: backgroundColor || colors.blue,
     ...buttonStyle,
     ...style
   }
@@ -58,7 +58,7 @@ const Button = ({
 }
 
 Button.propTypes = {
-  /** Pass an href prop to make the Button and <a> tag instead of a Button*/
+  /** Pass an href prop to make the Button an <a> tag instead of a <button> */
   href: React.PropTypes.string,
   /** Button color */
   color: React.PropTypes.string,
