@@ -203,7 +203,7 @@ class Forms extends React.Component {
               options={Object.keys(colors).map(key => { return { value: colors[key], children: key } })} />
           </Box>
           <Box sm={7} px={2}>
-            <Panel theme='default'>
+            <Panel theme='midgray'>
               <PanelHeader children='Result' />
               <FormDemo
                 {...this.state}
