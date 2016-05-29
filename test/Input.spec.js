@@ -2,7 +2,6 @@
 import React from 'react'
 import TestUtils from 'react-addons-test-utils'
 import expect from 'expect'
-import jsdom from 'mocha-jsdom'
 import { Input, Label, Base, config } from '../src'
 
 const renderer = TestUtils.createRenderer()
@@ -184,34 +183,6 @@ describe('Input', () => {
 
     it('should have a custom color', () => {
       expect(tree.props.style.color).toEqual('tomato')
-    })
-  })
-
-  describe('events', () => {
-    jsdom()
-
-    context('when change event is fired', () => {
-      const spy = expect.createSpy()
-      const render = TestUtils.renderIntoDocument
-      class Root extends React.Component { render () { return this.props.children } }
-      let node
-
-      before(() => {
-        tree = render(
-          <Root>
-            <Input
-              name='test'
-              label='Test'
-              onChange={spy} />
-          </Root>
-        )
-        node = TestUtils.findRenderedDOMComponentWithTag(tree, 'input')
-        TestUtils.Simulate.change(node)
-      })
-
-      it('should call onChange once', () => {
-        expect(spy.calls.length).toEqual(1)
-      })
     })
   })
 })
