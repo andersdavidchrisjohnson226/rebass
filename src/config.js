@@ -64,8 +64,7 @@ const config = {
   colors,
   inverted,
   borderRadius,
-  borderColor,
-  pureRender: true
+  borderColor
 }
 
 export default config
