@@ -1,6 +1,6 @@
 {
   "name": "rebass",
-  "version": "0.3.0-beta.1",
+  "version": "0.2.6",
   "description": "Configurable React Stateless Functional UI Components",
   "author": "Brent Jackson",
   "license": "MIT",
@@ -23,7 +23,6 @@
   "devDependencies": {
     "babel-cli": "^6.5.1",
     "babel-core": "^6.5.2",
-    "babel-eslint": "^6.0.4",
     "babel-loader": "^6.2.4",
     "babel-preset-es2015": "^6.5.0",
     "babel-preset-react": "^6.5.0",
@@ -53,11 +52,6 @@
     "webpack": "^1.13.1",
     "webpack-dev-server": "^1.14.1"
   },
-  "dependencies": {
-    "classnames": "^2.2.3",
-    "object-assign": "^4.0.1",
-    "react-addons-pure-render-mixin": "^15.1.0"
-  },
   "keywords": [
     "components",
     "react",
@@ -76,8 +70,11 @@
     "url": "https://github.com/jxnblk/rebass/issues"
   },
   "homepage": "https://github.com/jxnblk/rebass",
+  "dependencies": {
+    "classnames": "^2.2.3",
+    "object-assign": "^4.0.1"
+  },
   "standard": {
-    "parser": "babel-eslint",
     "ignore": [
       "docs/**/*",
       "demo/**/*"
