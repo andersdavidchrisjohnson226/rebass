@@ -34,9 +34,7 @@ const Breadcrumbs = ({
       baseStyle={sx.root}>
       {links.map((link, i) => (
         <div key={i}>
-          <Base
-            is='a'
-            {...link}
+          <a {...link}
             style={{
               color: 'inherit',
               textDecoration: i === links.length - 1 ? 'none' : null
