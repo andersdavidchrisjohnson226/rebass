@@ -1,6 +1,6 @@
 
 import React from 'react'
-import { Box } from 'reflexbox'
+import { Flex, Box } from 'reflexbox'
 import {
   Banner,
   Heading,

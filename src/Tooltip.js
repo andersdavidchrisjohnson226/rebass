@@ -52,7 +52,7 @@ const Tooltip = ({
   return (
     <span
       className='Tooltip'
-      aria-label={title}
+      title={title}
       style={sx.root}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <Base {...props}
