@@ -74,11 +74,8 @@ InlineForm.propTypes = {
   placeholder: React.PropTypes.string,
   /** onChange handler for input */
   onChange: React.PropTypes.func,
-  /** Text or element for button */
-  buttonLabel: React.PropTypes.oneOfType([
-    React.PropTypes.element,
-    React.PropTypes.string
-  ]),
+  /** Text for button */
+  buttonLabel: React.PropTypes.string,
   /** onClick handler for button */
   onClick: React.PropTypes.func
 }
