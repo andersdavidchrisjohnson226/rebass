@@ -31,12 +31,16 @@ npm i rebass
 import React from 'react'
 import { Button, Badge } from 'rebass'
 
-const App = () => (
-  <div>
-    <Button>Button</Button>
-    <Badge>Badge</Badge>
-  </div>
-)
+class App extends React.Component {
+  render () {
+    return (
+      <App>
+        <Button>Button</Button>
+        <Badge>Badge</Badge>
+      </App>
+    )
+  }
+}
 ```
 
 ## Component Documentation
@@ -70,10 +74,6 @@ To configure the theme, add `childContextTypes` and `getChildContext` to your ro
 
 ```jsx
 class App extends React.Component {
-  static childContextTypes = {
-    rebass: React.PropTypes.object
-  }
-
   getChildContext () {
     return {
       rebass: {
@@ -89,6 +89,10 @@ class App extends React.Component {
   render () {
     // ...
   }
+}
+
+App.childContextTypes = {
+  rebass: React.PropTypes.object
 }
 ```
 
