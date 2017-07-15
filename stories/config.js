@@ -26,14 +26,12 @@ const toggleXRay = state => ({ xray: !state.xray })
 const Demo = hoc(props => (
   <Provider>
     <XRay disabled={!props.xray}>
-      <Box p={3}>
+      <Box
+        p={3}
+        onClick={e => props.update(toggleXRay)}>
         {props.story()}
       </Box>
     </XRay>
-    <button
-      onClick={e => props.update(toggleXRay)}
-      children='X-Ray'
-    />
   </Provider>
 ))
 
