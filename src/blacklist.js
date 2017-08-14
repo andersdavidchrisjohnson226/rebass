@@ -4,6 +4,7 @@
 export default [
   'width',
   'w',
+  'maxWidth',
   'fontSize',
   'f',
   'color',
@@ -41,8 +42,8 @@ export default [
 
   'borderWidth',
   'size',
-  'maxWidth',
   'position',
   'index',
-  'direction'
+  'direction',
+  'text',
 ]
