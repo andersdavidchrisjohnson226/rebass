@@ -534,7 +534,7 @@ const components = [
     type: 'div',
     props: {},
     style: props => {
-      const w = px(props.borderWidth || 1)
+      const w = px(props.none ? 0 : props.borderWidth || 1)
       const borderWidth = (!props.top && !props.right && !props.bottom && !props.left)
         ? { borderWidth: w }
         : null
@@ -556,6 +556,7 @@ const components = [
       right: bool,
       bottom: bool,
       left: bool,
+      none: bool,
       width: number,
       color: string,
     }
@@ -781,7 +782,7 @@ const components = [
       display: 'flex',
       borderBottomWidth: px(1),
       borderBottomStyle: 'solid',
-      borderColor: color(props)(props.color || 'gray2')
+      borderColor: color(props)('gray2')
     })
   },
   {
@@ -796,7 +797,7 @@ const components = [
     style: props => ({
       textDecoration: 'none',
       fontWeight: bold(props),
-      color: props.active ? color(props)(props.color || 'blue') : 'inherit',
+      color: props.active ? color(props)('blue') : 'inherit',
       borderBottomWidth: props.active ? 2 : 0,
       borderBottomStyle: 'solid',
       '&:hover': {
