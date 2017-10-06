@@ -32,7 +32,7 @@ const Props = props => (
         {` See the `}
         <Link
           is={RLink}
-          href='/rebass/props'>
+          href='/props'>
           props documentation
         </Link>
         {` for more.`}
