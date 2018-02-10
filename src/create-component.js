@@ -16,7 +16,7 @@ const createComponent = (config, components = {}) => {
 
   Component.displayName = name
   Component.propTypes = propTypes
-  Component.defaultProps = config.props || {}
+  Component.defaultProps = config.defaultProps || {}
 
   return Component
 }
