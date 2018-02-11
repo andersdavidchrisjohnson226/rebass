@@ -1,9 +1,33 @@
-export { Flex, Box } from 'grid-styled'
+import components from './components'
+import { Flex, Box } from './grid'
+import Provider from './Provider'
+import createLibrary from './create-library'
+
+const library = createLibrary(components)
+
+const { length } = Object.keys(library)
+
+const Rebass = Object.assign({}, library, { Provider, Flex, Box })
+
+export { Flex, Box } from './grid'
+export { default as Provider } from './Provider'
+export { default as hoc } from './hoc'
 export {
-  Root,
-  Provider,
-  Heading,
-  Subhead,
+  default as theme,
+  breakpoints,
+  space,
+  font,
+  monospace,
+  fontSizes,
+  weights,
+  colors,
+  radius
+} from './theme'
+export { default as createLibrary } from './create-library'
+export { default as createComponent } from './create-component'
+export { default as util } from './util'
+
+export const {
   Button,
   ButtonOutline,
   ButtonCircle,
@@ -11,10 +35,11 @@ export {
   Link,
   NavLink,
   BlockLink,
+  Heading,
+  Subhead,
   Text,
-  Lead,
-  Caps,
   Small,
+  Lead,
   Pre,
   Code,
   Samp,
@@ -24,9 +49,10 @@ export {
   Label,
   Input,
   Select,
+  Select2,
   Textarea,
-  Radio,
   Checkbox,
+  Radio,
   Slider,
   Image,
   Avatar,
@@ -38,26 +64,35 @@ export {
   Card,
   Banner,
   Panel,
+  PanelHeader,
+  PanelFooter,
   Progress,
   Message,
   Group,
   Toolbar,
   Badge,
   Circle,
-  Position,
+  Tabs,
+  TabItem,
+  DotButton,
+  Close,
   Relative,
   Absolute,
   Fixed,
   Sticky,
+  Drawer,
   Overlay,
-  Tabs,
-  Tab,
-  Dot,
-} from './components'
-
-import { * as Rebass } from './components'
-
-Rebass.Flex = Flex
-Rebass.Box = Box
+  Carousel,
+  ScrollCarousel,
+  CarouselSlide,
+  Tooltip,
+  Switch,
+  Arrow,
+  Star,
+  Embed,
+  Donut,
+  Row,
+  Column,
+} = library
 
 export default Rebass

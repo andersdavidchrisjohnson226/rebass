@@ -1,9 +1,9 @@
 import React from 'react'
 import styled from 'styled-components'
+import { color } from './util'
 
 const Root = styled.div`
-  display: flex;
-  align-items: center;
+  position: relative;
 `
 
 const Select = styled.select([], {
@@ -29,16 +29,21 @@ const Arrow = styled(props => (
     />
   </svg>
 ))`
+  position: absolute;
+  top: 0;
+  right: 0;
   width: 8px;
   height: 8px;
-  margin-left: -16px;
+  margin: 12px;
   fill: currentcolor;
-  pointer-events: none;
 `
 
 const SelectBase = props => (
-  <Root>
-    <Select {...props} />
+  <Root className={props.className}>
+    <Select
+      {...props}
+      className={null}
+    />
     <Arrow />
   </Root>
 )
