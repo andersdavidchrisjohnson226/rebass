@@ -6,7 +6,7 @@
   "scripts": {
     "prepublish": "babel src -d dist",
     "cover": "nyc report --reporter=html --reporter=lcov && codecov",
-    "test": "nyc ava test"
+    "test": "nyc ava"
   },
   "keywords": [
     "components",
@@ -67,8 +67,5 @@
       "docs",
       "stories"
     ]
-  },
-  "x0": {
-    "cssLibrary": "styled-components"
   }
 }
