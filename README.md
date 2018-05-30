@@ -1,6 +1,3 @@
-
-<img src='site/logo.svg' width='128' height='128' />
-
 # Rebass
 
 React UI component library & design system,
@@ -62,15 +59,7 @@ const App = props => (
 
 ## Documentation
 
-- [Docs](docs)
-- [Getting Started](docs/getting-started.md)
-- [Props](docs/props.md)
-- [Grid System](docs/grid-system.md)
-- [Theming](docs/theming.md)
-- [Extending](docs/extending.md)
-- [Components](docs/components.md)
-- [Server-Side Rendering](server-side-rendering.md)
-
+http://jxnblk.com/rebass
 
 ### Architectural Approach
 

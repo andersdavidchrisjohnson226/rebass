@@ -1,19 +1,21 @@
 language: node_js
 node_js:
-  - 10
+  - 8
 after_success:
   - npm run cover
 before_deploy:
-  - cd site
+  - cd docs
   - npm install
   - npm run build
-  - npm run svg
-  - cp card.png dist
-  - cp dist/index.html dist/404.html
+  - npm run card
+  - cd ..
+  - cp .site/index.html .site/404.html
 deploy:
+  edge:
+    branch: v1.8.47
   provider: pages
   skip_cleanup: true
   github_token: $GH_TOKEN
-  local_dir: site/dist
+  local_dir: .site
   on:
     branch: master

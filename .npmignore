@@ -1,8 +1,6 @@
 docs
-site
 test
+stories
 coverage
 .nyc_output
 .site
-create-rebass
-examples
