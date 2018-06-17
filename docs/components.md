@@ -62,21 +62,13 @@
 
 ## ButtonOutline
 
-Extends [Button](#button)
-
 ```jsx
 <ButtonOutline
   children='Hello'
 />
 ```
 
-### Props
-
-- `hover`
-
 ## ButtonCircle
-
-Extends [Button](#button)
 
 ```jsx
 <ButtonCircle
@@ -84,23 +76,13 @@ Extends [Button](#button)
 />
 ```
 
-### Props
-
-- `borderRadius`
-
 ## ButtonTransparent
-
-Extends [Button](#button)
 
 ```jsx
 <ButtonTransparent>
   Hello
 </ButtonTransparent>
 ```
-
-### Props
-
-- `focus`
 
 ## Link
 
