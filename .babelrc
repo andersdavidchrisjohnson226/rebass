@@ -10,16 +10,8 @@
         [
           "transform-rename-import",
           {
-            "replacements": [
-              {
-                "original": "^system-components$",
-                "replacement": "system-components/emotion"
-              },
-              {
-                "original": "^styled-components$",
-                "replacement": "emotion-theming"
-              }
-            ]
+            "original": "^system-components$",
+            "replacement": "system-components/emotion"
           }
         ]
       ]
