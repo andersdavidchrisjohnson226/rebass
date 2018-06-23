@@ -4,10 +4,10 @@
 <div>
   <Drawer
     open={false}
-    side='right'
+    position='right'
     p={3}
     color='white'
-    bg='black'>
+    bg='dark'>
     <Heading>Hello</Heading>
   </Drawer>
 </div>

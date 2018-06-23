@@ -3,7 +3,7 @@
     <Fixed
       m={2}
       p={3}
-      bg='green'
+      bg='green3'
       zIndex={1}
       right={0}
       bottom={0}>
