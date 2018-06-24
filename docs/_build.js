@@ -45,7 +45,7 @@ ${props.map(prop => (
 `)).join('\n')}
 `.replace(/\n\n+/g, '\n\n')
 
-const propBlacklist = {
+const blacklist = {
   m: true,
   mt: true,
   mr: true,
@@ -66,13 +66,7 @@ const propBlacklist = {
   f: true,
 }
 
-const moduleBlacklist = {
-  createColors: true,
-  invertTheme: true,
-}
-
 const components = keys
-  .filter(key => !moduleBlacklist[key])
   .map(key => {
     const Component = Rebass[key]
     const {
@@ -93,7 +87,7 @@ const components = keys
     }
 
     const props = Object.keys(propTypes)
-      .filter(key => !propBlacklist[key])
+      .filter(key => !blacklist[key])
       .map(key => ({
         name: key
       }))

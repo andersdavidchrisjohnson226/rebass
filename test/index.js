@@ -1,9 +1,12 @@
-import 'jest-styled-components'
+import test from 'ava'
 import React from 'react'
 import { isCompositeComponent, isElement } from 'react-dom/test-utils'
 import { create as render } from 'react-test-renderer'
 import * as Rebass from '../src'
 import { Provider, theme } from '../src'
+
+// import snapshot from '@compositor/kit-snapshot'
+// import * as examples from '../demo'
 
 import {
   __DO_NOT_USE_OR_YOU_WILL_BE_HAUNTED_BY_SPOOKY_GHOSTS
@@ -11,75 +14,32 @@ import {
 
 const { StyleSheet } = __DO_NOT_USE_OR_YOU_WILL_BE_HAUNTED_BY_SPOOKY_GHOSTS
 
-const renderJSON = el => render(el).toJSON()
-
-const fixtures = {
-  'Text bold': <Rebass.Text fontWeight='bold' />,
-  'Border top': <Rebass.Border borderTop={1} />,
-  'Border right': <Rebass.Border borderRight={1} />,
-  'Border bottom': <Rebass.Border borderBottom={1} />,
-  'Border left': <Rebass.Border borderLeft={1} />,
-  'Border 2': <Rebass.Border border={2} />,
-  'Border none': <Rebass.Border border='none' />,
-  'Banner src': <Rebass.Banner src='hello.png' />,
-  'Banner src': <Rebass.Banner src='hello.png' />,
-  'Drawer open': <Rebass.Drawer open />,
-  'Drawer side top': <Rebass.Drawer side='top' />,
-  'Drawer side right': <Rebass.Drawer side='right' />,
-  'Drawer side bottom': <Rebass.Drawer side='bottom' />,
-  'Drawer side left': <Rebass.Drawer side='left' />,
-  'Drawer open side top': <Rebass.Drawer open side='top' />,
-  'Drawer open side right': <Rebass.Drawer open side='right' />,
-  'Drawer open side bottom': <Rebass.Drawer open side='bottom' />,
-  'Drawer open side left': <Rebass.Drawer open side='left' />,
-  'Drawer width': <Rebass.Drawer width={128} />,
-  'Drawer height': <Rebass.Drawer height={128} />,
-  'Carousel index 2': <Rebass.Carousel index={2} />,
-  'Arrow up': <Rebass.Arrow direction='up' />,
-  'Embed ratio': <Rebass.Embed ratio={1/2} />,
-  'Switch checked': <Rebass.Switch checked />,
-  'BackgroundImage src': <Rebass.BackgroundImage src='hello.png' />,
-}
-
-const examples = Object.keys(fixtures).map(name => ({
-  name,
-  element: fixtures[name]
-}))
-
-afterEach(() => {
+test.afterEach(() => {
   StyleSheet.reset()
 })
 
-test('exports an object', () => {
-  expect(typeof Rebass).toBe('object')
+test('exports an object', t => {
+  t.is(typeof Rebass, 'object')
 })
 
-const blacklist = [
-  'theme',
-  'colors',
-  'createColors',
-  'invertTheme',
-]
-
 Object.keys(Rebass)
-  .filter(key => !blacklist.includes(key))
   .filter(key => typeof Rebass[key] === 'function')
   .forEach(key => {
-  test(`exports a ${key} component`, () => {
+  test(`exports a ${key} component`, t => {
     const Comp = Rebass[key]
     const json = render(<Comp />).toJSON()
-    expect(json).toMatchSnapshot()
-    expect(typeof Comp).toBe('function')
-    expect(isElement(<Comp />)).toBe(true)
+    t.snapshot(json)
+    t.is(typeof Comp, 'function')
+    t.true(isElement(<Comp />))
   })
 })
 
-test('Provider renders', () => {
+test('Provider renders', t => {
   const json = render(<Provider />).toJSON()
-  expect(json).toMatchSnapshot()
+  t.snapshot(json)
 })
 
-test('Provider renders with custom theme', () => {
+test('Provider renders with custom theme', t => {
   const json = render(<Provider
     theme={{
       fonts: [],
@@ -91,35 +51,218 @@ test('Provider renders with custom theme', () => {
       ]
     }}
   />).toJSON()
-  expect(json).toMatchSnapshot()
+  t.snapshot(json)
 })
 
-test('theme is an object', () => {
-  expect(typeof theme).toBe('object')
-  expect(Array.isArray(theme.breakpoints)).toBe(true)
-  expect(Array.isArray(theme.space)).toBe(true)
-  expect(Array.isArray(theme.fontSizes)).toBe(true)
-  expect(typeof theme.fontWeights).toBe('object')
-  expect(typeof theme.colors).toBe('object')
-  expect(typeof theme.radii).toBe('object')
-  expect(typeof theme.fonts).toBe('object')
+test('theme is an object', t => {
+  t.is(typeof theme, 'object')
+  t.true(Array.isArray(theme.breakpoints))
+  t.true(Array.isArray(theme.space))
+  t.true(Array.isArray(theme.fontSizes))
+  t.is(typeof theme.fontWeights, 'object')
+  t.is(typeof theme.colors, 'object')
+  t.is(typeof theme.radii, 'object')
+  t.is(typeof theme.fonts, 'object')
 })
 
-examples.forEach(({ name, element }) => (
-  test(`${name} renders`, () => {
-    const json = renderJSON(element)
-    expect(json).toMatchSnapshot()
+test.skip('renders NavLink active', t => {
+  const json = render(<Rebass.NavLink active />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Text bold', t => {
+  const json = render(<Rebass.Text fontWeight='bold' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Border top', t => {
+  const json = render(<Rebass.Border borderTop={1} />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Border right', t => {
+  const json = render(<Rebass.Border borderRight={1} />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Border bottom', t => {
+  const json = render(<Rebass.Border borderBottom={1} />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Border left', t => {
+  const json = render(<Rebass.Border borderLeft={1} />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Border border 2', t => {
+  const json = render(<Rebass.Border border={2} />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Border none', t => {
+  const json = render(<Rebass.Border border='none' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Banner backgroundImage', t => {
+  const json = render(<Rebass.Banner src='hello.png' />).toJSON()
+  t.snapshot(json)
+})
+
+test.skip('renders TabItem active', t => {
+  const json = render(<Rebass.TabItem active />).toJSON()
+  t.snapshot(json)
+})
+
+test.skip('renders DotButton active', t => {
+  const json = render(<Rebass.DotButton active />).toJSON()
+  t.snapshot(json)
+})
+
+/*
+  test('renders Absolute top', t => {
+    const json = render(<Rebass.Absolute top={0} />).toJSON()
+    t.snapshot(json)
   })
-))
 
-test('invertTheme adjusts colors', () => {
-  const next = Rebass.invertTheme(Rebass.theme)
-  expect(next.space).toEqual(Rebass.theme.space)
-  expect(next.colors).not.toEqual(Rebass.theme.colors)
+  test('renders Absolute right', t => {
+    const json = render(<Rebass.Absolute right={0} />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Absolute bottom', t => {
+    const json = render(<Rebass.Absolute bottom={0} />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Absolute left', t => {
+    const json = render(<Rebass.Absolute left={0} />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Fixed top', t => {
+    const json = render(<Rebass.Fixed top />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Fixed right', t => {
+    const json = render(<Rebass.Fixed right />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Fixed bottom', t => {
+    const json = render(<Rebass.Fixed bottom />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Fixed left', t => {
+    const json = render(<Rebass.Fixed left />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Sticky top', t => {
+    const json = render(<Rebass.Sticky top />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Sticky right', t => {
+    const json = render(<Rebass.Sticky right />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Sticky bottom', t => {
+    const json = render(<Rebass.Sticky bottom />).toJSON()
+    t.snapshot(json)
+  })
+
+  test('renders Sticky left', t => {
+    const json = render(<Rebass.Sticky left />).toJSON()
+    t.snapshot(json)
+  })
+*/
+
+test('renders Drawer open', t => {
+  const json = render(<Rebass.Drawer open />).toJSON()
+  t.snapshot(json)
 })
 
-test('invertTheme handles themes without colors', () => {
-  const next = Rebass.invertTheme({ space: [ 4, 8, 16 ] })
-  expect(next.space).toEqual([ 4, 8, 16 ])
-  expect(next.colors).toEqual({})
+test('renders Drawer side top', t => {
+  const json = render(<Rebass.Drawer side='top' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer side right', t => {
+  const json = render(<Rebass.Drawer side='right' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer side bottom', t => {
+  const json = render(<Rebass.Drawer side='bottom' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer side left', t => {
+  const json = render(<Rebass.Drawer side='left' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer open side top', t => {
+  const json = render(<Rebass.Drawer open side='top' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer open side right', t => {
+  const json = render(<Rebass.Drawer open side='right' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer open side bottom', t => {
+  const json = render(<Rebass.Drawer open side='bottom' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer open side left', t => {
+  const json = render(<Rebass.Drawer open side='left' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Drawer size', t => {
+  const json = render(<Rebass.Drawer size={128} />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Carousel index', t => {
+  const json = render(<Rebass.Carousel index={2} />).toJSON()
+  t.snapshot(json)
+})
+
+test.skip('renders Star checked', t => {
+  const json = render(<Rebass.Star checked />).toJSON()
+  t.snapshot(json)
+})
+
+test.skip('renders Star half', t => {
+  const json = render(<Rebass.Star half />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Arrow up', t => {
+  const json = render(<Rebass.Arrow direction='up' />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Embed ratio', t => {
+  const json = render(<Rebass.Embed ratio={1/2} />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders Switch checked', t => {
+  const json = render(<Rebass.Switch checked />).toJSON()
+  t.snapshot(json)
+})
+
+test('renders BackgroundImage src', t => {
+  const json = render(<Rebass.BackgroundImage src='hello.png' />).toJSON()
+  t.snapshot(json)
 })

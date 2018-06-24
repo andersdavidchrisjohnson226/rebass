@@ -3,7 +3,7 @@
 ```.jsx
 <Banner
   color='white'
-  bg='darken'
+  bg='gray8'
   backgroundImage='https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=2048&q=20'>
   <Heading
     f={[ 4, 5, 6, 7 ]}>
@@ -37,5 +37,5 @@ backgroundSize | cover | N/A | default
 backgroundPosition | center | N/A | default
 minHeight | 80vh | minHeights | responsive
 color | white | colors | responsive
-bg | black | colors | responsive
+bg | dark | colors | responsive
 backgroundImage |  | N/A | default
