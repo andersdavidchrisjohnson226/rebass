@@ -7,7 +7,7 @@ export const Card = sys({
   boxShadow: 2
 }, {
   overflow: 'hidden'
-}, 'space', 'width', 'color')
+}, 'space', 'color')
 
 Card.displayName = 'Card'
 
