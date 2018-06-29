@@ -1,7 +1,7 @@
 
 # Rebass Project
 
-This project was created with [create-rebass][]
+This project was created with [create-rebass][cr]
 
 ## Getting Started
 
@@ -29,7 +29,7 @@ rebass-project/
 
 ---
 
-Built with [Rebass][]
+Built with [Rebass][rebass]
 
-[Rebass]: https://github.com/jxnblk/rebass
-[create-rebass]: https://github.com/jxnblk/rebass/tree/master/create-rebass
+[rebass]: https://github.com/jxnblk/rebass
+[cr]: https://github.com/jxnblk/rebass/tree/master/create-rebass
