@@ -1,4 +1,4 @@
-import { parseToHsl, hsl, getLuminance } from 'polished'
+import chroma from 'chroma-js'
 
 const names = [
   'red',      // 0
@@ -34,20 +34,24 @@ export const createColors = base => {
     gray: '#eee'
   }
 
-  const { hue, saturation, lightness } = parseToHsl(base)
+  const color = chroma(base)
+  const [ hue, sat, lite ] = color.hsl()
   const hues = createHues(hue)
   hues.forEach(h => {
     const name = hueName(h)
-    colors[name] = hsl(h, saturation, lightness)
+    const val = chroma.hsl(h, sat, lite)
+    colors[name] = val.hex()
   })
 
   return colors
 }
 
 export const invertLuminance = base => {
-  const luminance = getLuminance(base)
-  const { hue, saturation } = parseToHsl(base)
-  return hsl(hue, saturation, 1 - luminance)
+  const color = chroma(base)
+  const luminance = color.luminance()
+  const [ h, s ] = color.hsl()
+  const next = chroma.hsl(h, s, 1 - luminance)
+  return next.hex()
 }
 
 export const colors = createColors('#06e')
