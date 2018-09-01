@@ -1,11 +1,11 @@
 import sys from 'system-components'
 import { Flex } from 'grid-styled'
-import { themeGet } from 'styled-system'
+import { theme } from 'styled-system'
 
 export const Group = sys({
   is: Flex
 }, props => {
-  const radius = themeGet('radii.2', 4)(props) + 'px'
+  const radius = theme('radii.2', 4)(props) + 'px'
   return {
     '& > *': {
       borderRadius: 0
