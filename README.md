@@ -22,7 +22,7 @@ with support for
 [version-badge]: https://img.shields.io/npm/v/rebass.svg?style=flat-square
 [npm]: https://npmjs.com/package/rebass
 
-https://rebassjs.org
+http://jxnblk.com/rebass
 
 ```sh
 npm i rebass
