@@ -1,35 +1,44 @@
-const emotionImport = [ 'transform-rename-import', {
-  replacements: [
-    {
-      original: '^styled-components$',
-      replacement: 'react-emotion'
-    }
-  ]
-} ]
-
 module.exports = {
-  presets: [ '@babel/react' ],
+  presets: [
+    '@babel/env',
+    '@babel/react'
+  ],
   env: {
-    test: {
-      presets: [ '@babel/env' ]
-    },
-    cjs: {
-      presets: [ '@babel/env' ]
-    },
-    esm: {
+    // test: { presets: [ '@babel/env' ] },
+    node: {
       presets: [
-        [ '@babel/env', { loose: true, modules: false } ]
+        [ '@babel/env', {
+          targets: {
+            node: true
+          }
+        } ]
       ]
     },
-    'emotion:cjs': {
-      presets: [ '@babel/env' ],
-      plugins: [ emotionImport ]
-    },
-    'emotion:esm': {
+    es: {
       presets: [
-        [ '@babel/env', { loose: true, modules: false } ]
+        [ '@babel/env', {
+          loose: true,
+          modules: false
+        } ]
+      ]
+    },
+    emotion: {
+      presets: [
+        [ '@babel/env', {
+          loose: true,
+          modules: false
+        } ]
       ],
-      plugins: [ emotionImport ]
+      plugins: [
+        [ 'transform-rename-import', {
+          replacements: [
+            {
+              original: '^styled-components$',
+              replacement: 'react-emotion'
+            }
+          ]
+        } ]
+      ]
     }
   }
 }
