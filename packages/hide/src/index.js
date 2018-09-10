@@ -2,7 +2,10 @@ import React from 'react'
 import styled from 'styled-components'
 import { display } from 'styled-system'
 import hoistStatics from 'hoist-non-react-statics'
-import { Box } from 'rebass'
+// import { Box } from 'rebass'
+
+// temp
+const Box = 'div'
 
 const mapProps = map => Component =>
   hoistStatics(props => <Component {...map(props)} />, Component)

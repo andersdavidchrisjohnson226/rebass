@@ -7,7 +7,10 @@ import {
   bottom,
   left,
 } from 'styled-system'
-import { Box } from 'rebass'
+// import { Box } from 'rebass'
+
+// temp
+const Box = 'div'
 
 export const Position = styled(Box)(
   position,
@@ -41,3 +44,4 @@ export const Sticky = styled(Position)([])
 Sticky.defaultProps = {
   position: 'sticky'
 }
+

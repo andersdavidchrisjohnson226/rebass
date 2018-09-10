@@ -1,15 +1,15 @@
 {
   "name": "rebass",
-  "version": "3.0.0-0",
+  "version": "3.0.0-1",
   "description": "React primitive UI components built with styled-system",
-  "main": "dist/index.js",
-  "module": "dist/index.es.js",
+  "main": "dist/index",
   "sideEffects": false,
   "scripts": {
-    "prepare": "rm -rf dist && npm run build && npm run build:es && npm run build:emotion",
-    "build": "NODE_ENV=node babel src -d dist",
-    "build:es": "NODE_ENV=es babel src/index.js -o dist/index.es.js",
-    "build:emotion": "NODE_ENV=emotion babel src -o dist/emotion.js",
+    "prepare": "rm -rf dist && mkdir dist && npm run build:cjs && npm run build:esm && npm run build:emotion:cjs && npm run build:emotion:esm",
+    "build:cjs": "NODE_ENV=cjs babel src/index.js -o dist/index.js",
+    "build:esm": "NODE_ENV=esm babel src/index.js -o dist/index.mjs",
+    "build:emotion:cjs": "NODE_ENV=emotion:cjs babel src -o dist/emotion.js",
+    "build:emotion:esm": "NODE_ENV=emotion:esm babel src -o dist/emotion.mjs",
     "start": "mdx-go docs",
     "docs": "mdx-go build docs -d site",
     "cover": "jest --coverage --coverageReporters html lcov && codecov",
@@ -78,10 +78,7 @@
         "lines": 100,
         "statements": 100
       }
-    },
-    "projects": [
-      "<rootDir>"
-    ]
+    }
   },
   "bundlesize": [
     {
