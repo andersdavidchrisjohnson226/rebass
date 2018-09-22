@@ -1,6 +1,6 @@
 {
   "name": "rebass",
-  "version": "3.0.0-8",
+  "version": "3.0.0-9",
   "description": "React primitive UI components built with styled-system",
   "main": "dist/index.js",
   "sideEffects": false,
@@ -59,10 +59,12 @@
   },
   "homepage": "https://github.com/rebassjs/rebass",
   "jest": {
+    "roots": [
+      "<rootDir>/test/"
+    ],
     "testMatch": [
       "**/test/**/*.js"
     ],
-    "setupTestFrameworkScriptFile": "jest-styled-components",
     "coverageReporters": [
       "html",
       "lcov"
@@ -74,7 +76,10 @@
         "lines": 100,
         "statements": 100
       }
-    }
+    },
+    "projects": [
+      "<rootDir>"
+    ]
   },
   "bundlesize": [
     {
