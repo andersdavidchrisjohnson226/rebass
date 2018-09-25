@@ -1,6 +1,6 @@
 {
   "name": "rebass",
-  "version": "3.0.0-9",
+  "version": "3.0.0-8",
   "description": "React primitive UI components built with styled-system",
   "main": "dist/index.js",
   "sideEffects": false,
@@ -38,11 +38,15 @@
     "@babel/preset-react": "^7.0.0",
     "babel-core": "^7.0.0-bridge.0",
     "babel-plugin-transform-rename-import": "^2.2.0",
+    "bundlesize": "^0.17.0",
+    "codecov": "^3.0.0",
+    "emotion": "^9.2.10",
     "jest": "^23.6.0",
     "jest-styled-components": "^6.2.0",
     "mdx-go": "^1.1.10",
     "react": "^16.5.2",
     "react-dom": "^16.5.2",
+    "react-emotion": "^9.2.10",
     "react-test-renderer": "^16.5.2",
     "styled-components": "^4.0.0-beta.8"
   },
@@ -55,12 +59,10 @@
   },
   "homepage": "https://github.com/rebassjs/rebass",
   "jest": {
-    "roots": [
-      "<rootDir>/test/"
-    ],
     "testMatch": [
       "**/test/**/*.js"
     ],
+    "setupTestFrameworkScriptFile": "jest-styled-components",
     "coverageReporters": [
       "html",
       "lcov"
@@ -72,10 +74,7 @@
         "lines": 100,
         "statements": 100
       }
-    },
-    "projects": [
-      "<rootDir>"
-    ]
+    }
   },
   "bundlesize": [
     {
