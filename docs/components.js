@@ -1,5 +1,9 @@
 import React from 'react'
-import { StyleProvider } from 'mdx-go'
+import {
+  StyleProvider,
+  NavLinks,
+  ScrollTop
+} from 'mdx-go/styled-components'
 import * as components from '../src'
 import { Box } from '../src'
 
@@ -41,5 +45,6 @@ export const Root = props =>
     >
       {props.children}
     </Box>
+    <ScrollTop />
   </StyleProvider>
 

@@ -4,9 +4,7 @@ WORKDIR /usr/src
 
 COPY package.json .
 COPY package-lock.json .
-RUN npm ci
+RUN npm i
 
 COPY . .
-# RUN npm t -- --coverage && mv coverage /public
-RUN npm t -- --coverage
-RUN npm run docs && mv site /public
+RUN npm t -- --coverage && mv coverage /public
