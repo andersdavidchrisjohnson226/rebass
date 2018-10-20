@@ -34,9 +34,7 @@ import {
 const css = props => props.css
 const themed = key => props => props.theme[key]
 
-export const Box = styled('div')({
-  boxSizing: 'border-box'
-},
+export const Box = styled('div')(
   space,
   width,
   fontSize,
