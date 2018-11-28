@@ -41,13 +41,10 @@ export default props =>
   </Box>
 ```
 
-### Emotion
+Support for emotion in v3 is pending the addition of the `as` prop.
+See [this issue][as-issue] for details.
 
-To use Rebass with [emotion][], install and use the `@rebass/emotion`
-
-```sh
-npm i @rebass/emotion @emotion/core @emotion/styled
-```
+[as-issue]: https://github.com/emotion-js/emotion/issues/837
 
 ## Features
 
