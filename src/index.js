@@ -101,7 +101,7 @@ Heading.defaultProps = {
   fontWeight: 'bold',
 }
 
-export const Link = styled(Text)(
+export const Link = styled(Box)(
   themed('Link')
 )
 
