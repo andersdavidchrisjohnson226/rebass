@@ -1,33 +1,16 @@
 import React from 'react'
 import styled from 'styled-components'
 import {
+  compose,
   space,
   color,
-  width,
-  height,
-  flex,
-  order,
-  alignSelf,
-  flexWrap,
-  flexDirection,
-  alignItems,
-  justifyContent,
-  fontSize,
-  fontFamily,
-  fontWeight,
-  textAlign,
-  lineHeight,
-  letterSpacing,
-  borders,
-  borderColor,
-  borderRadius,
+  layout,
+  flexbox,
+  typography,
+  border,
   buttonStyle,
-  boxShadow,
-  backgroundImage,
-  backgroundSize,
-  backgroundPosition,
-  backgroundRepeat,
-  opacity,
+  shadow,
+  background,
   variant,
 } from 'styled-system'
 
@@ -36,59 +19,25 @@ const themed = key => props => props.theme[key]
 export const Box = styled('div')({
   boxSizing: 'border-box'
 },
-  space,
-  width,
-  fontSize,
-  color,
-  flex,
-  order,
-  alignSelf,
+  compose(
+    space,
+    layout,
+    typography,
+    color,
+    flexbox,
+  ),
   themed('Box')
 )
-
-Box.propTypes = {
-  ...space.propTypes,
-  ...width.propTypes,
-  ...fontSize.propTypes,
-  ...color.propTypes,
-  ...flex.propTypes,
-  ...order.propTypes,
-  ...alignSelf.propTypes,
-}
 
 export const Flex = styled(Box)({
   display: 'flex'
 },
-  flexWrap,
-  flexDirection,
-  alignItems,
-  justifyContent,
   themed('Flex')
 )
 
-Flex.propTypes = {
-  ...flexWrap.propTypes,
-  ...flexDirection.propTypes,
-  ...alignItems.propTypes,
-  ...justifyContent.propTypes
-}
-
 export const Text = styled(Box)(
-  fontFamily,
-  fontWeight,
-  textAlign,
-  lineHeight,
-  letterSpacing,
   themed('Text')
 )
-
-Text.propTypes = {
-  ...fontFamily.propTypes,
-  ...fontWeight.propTypes,
-  ...textAlign.propTypes,
-  ...lineHeight.propTypes,
-  ...letterSpacing.propTypes,
-}
 
 export const Heading = styled(Text)(
   themed('Heading')
@@ -117,21 +66,12 @@ export const Button = styled(Box)({
   lineHeight: 'inherit',
   textDecoration: 'none',
 },
-  fontWeight,
-  borders,
-  borderColor,
-  borderRadius,
-  buttonStyle,
+  compose(
+    border,
+    buttonStyle,
+  ),
   themed('Button')
 )
-
-Button.propTypes = {
-  ...fontWeight.propTypes,
-  ...borders.propTypes,
-  ...borderColor.propTypes,
-  ...borderRadius.propTypes,
-  ...buttonStyle.propTypes,
-}
 
 Button.defaultProps = {
   as: 'button',
@@ -150,15 +90,9 @@ export const Image = styled(Box)({
   maxWidth: '100%',
   height: 'auto'
 },
-  height,
-  borderRadius,
+  border,
   themed('Image')
 )
-
-Image.propTypes = {
-  ...height.propTypes,
-  ...borderRadius.propTypes,
-}
 
 Image.defaultProps = {
   as: 'img',
@@ -168,28 +102,11 @@ Image.defaultProps = {
 const cards = variant({ key: 'cards' })
 
 export const Card = styled(Box)(
-  borders,
-  borderColor,
-  borderRadius,
-  boxShadow,
-  backgroundImage,
-  backgroundSize,
-  backgroundPosition,
-  backgroundRepeat,
-  opacity,
-  cards,
+  compose(
+    border,
+    shadow,
+    background,
+    cards,
+  ),
   themed('Card')
 )
-
-Card.propTypes = {
-  ...borders.propTypes,
-  ...borderColor.propTypes,
-  ...borderRadius.propTypes,
-  ...boxShadow.propTypes,
-  ...backgroundImage.propTypes,
-  ...backgroundSize.propTypes,
-  ...backgroundPosition.propTypes,
-  ...backgroundRepeat.propTypes,
-  ...opacity.propTypes,
-  ...cards.propTypes,
-}
