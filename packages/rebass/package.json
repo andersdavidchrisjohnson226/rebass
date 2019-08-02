@@ -1,0 +1,39 @@
+{
+  "name": "rebass",
+  "version": "4.0.0-0",
+  "description": "React primitive UI components built with styled-system",
+  "main": "dist/index.js",
+  "scripts": {
+    "prepare": "babel src -d dist --root-mode upward",
+    "watch": "babel src -d dist --watch --root-mode upward"
+  },
+  "keywords": [
+    "components",
+    "react",
+    "react-component",
+    "ui",
+    "design-system",
+    "styled-system",
+    "styled-components",
+    "emotion",
+    "theming",
+    "presentational",
+    "stateless",
+    "functional"
+  ],
+  "author": "Brent Jackson",
+  "license": "MIT",
+  "dependencies": {
+    "@emotion/core": "^10.0.14",
+    "@mdx-js/react": "^1.1.4",
+    "@theme-ui/preset-base": "^0.2.25",
+    "deepmerge": "^4.0.0",
+    "html-tags": "^3.0.0",
+    "styled-system": "^5.0.0",
+    "theme-ui": "^0.2.25"
+  },
+  "repository": "rebassjs/rebass",
+  "bugs": {
+    "url": "https://github.com/rebassjs/rebass/issues"
+  }
+}

@@ -1,0 +1,86 @@
+import {
+  Root,
+  Box,
+  Heading,
+  Button,
+  Image,
+  Card,
+} from 'rebass'
+import Provider from '../provider'
+
+export default props =>
+  <Provider>
+    <Root>
+      {props.children}
+    </Root>
+  </Provider>
+
+# Rebass 4 Demo Page
+
+<Box
+  p={4}
+  bg='muted'>
+  <Image
+    src='https://jxnblk.com/avatar.png'
+    variant='avatar'
+  />
+  <Heading as='h1' variant='display'>
+    Rebass v4
+  </Heading>
+  <Heading mb={3} variant='caps'>All Caps</Heading>
+  <Button mr={3}>
+    Beep
+  </Button>
+  <Button variant='secondary'>
+    Boop
+  </Button>
+</Box>
+
+<Card m={4}>
+  <Image src='https://source.unsplash.com/random?new-york' />
+  <Text>Image Card</Text>
+</Card>
+
+
+---
+
+```jsx
+<Card m={4}>
+  <Heading>Forms</Heading>
+  <Label htmlFor='name'>Name</Label>
+  <Input
+    id='name'
+    name='name'
+  />
+  <Label htmlFor='location'>
+    Location
+  </Label>
+  <Select>
+    <option>NYC</option>
+    <option>DC</option>
+    <option>SF</option>
+    <option>LA</option>
+    <option>CHI</option>
+    <option>LDN</option>
+    <option>ATX</option>
+  </Select>
+  <Label>
+    <Radio name='active' value='true' defaultChecked={true} />
+    On
+  </Label>
+  <Label>
+    <Radio name='active' value='false' defaultChecked={true} />
+    Off
+  </Label>
+  <Label htmlFor='comment'>Comment</Label>
+  <Textarea
+    rows={4}
+  />
+  <Label>
+    <Checkbox name='newsletter' defaultChecked={true} />
+    Sign up for our newsletter
+  </Label>
+  <Switch />
+</Card>
+```
+
