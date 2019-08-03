@@ -20,5 +20,8 @@
   ],
   "author": "Brent Jackson",
   "repository": "rebassjs/rebass",
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }
