@@ -1,7 +1,7 @@
 {
   "name": "rebass",
   "version": "4.0.0-0",
-  "description": "React primitive UI components built with styled-system",
+  "description": "React primitive UI components built with Styled System",
   "main": "dist/index.js",
   "scripts": {
     "prepare": "babel src -d dist --root-mode upward",
@@ -24,13 +24,9 @@
   "author": "Brent Jackson",
   "license": "MIT",
   "dependencies": {
-    "@emotion/core": "^10.0.14",
-    "@mdx-js/react": "^1.1.4",
     "@theme-ui/preset-base": "^0.2.25",
     "deepmerge": "^4.0.0",
-    "html-tags": "^3.0.0",
-    "styled-system": "^5.0.0",
-    "theme-ui": "^0.2.25"
+    "reflexbox": "4.0.0-0"
   },
   "repository": "rebassjs/rebass",
   "bugs": {
